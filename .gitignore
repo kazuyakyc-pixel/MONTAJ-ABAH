@@ -4,3 +4,4 @@ produksi/node_modules/
 output/
 *.mp4
 *.wav
+__pycache__/
