@@ -1,6 +1,6 @@
-# Montaj Pembukaan Majlis Perasmian
+# Montaj Pembukaan Majlis — SPEM
 
-Projek video montaj yang menceritakan perjalanan program dari idea awal hingga hari perasmian.
+Video montaj pembukaan Majlis Sesi Pendaftaran dan Kursus Induksi Skim Pengkaderan Eksekutif Masjid (SPEM), di bawah Pelan Transformasi Masjid Negeri Perak.
 
 ## Kandungan
 
@@ -11,10 +11,11 @@ Projek video montaj yang menceritakan perjalanan program dari idea awal hingga h
 
 ## Progres
 
-- [x] Konsep & prompt induk (draf 1)
-- [x] Draf skrip suara latar (templat)
+- [x] Konsep & prompt induk (draf 2, khusus SPEM)
+- [x] Draf skrip suara latar berdasarkan story board 5 fasa
+- [x] Semakan awal folder Google Drive
 - [ ] Terima jawapan soalan pengesahan
-- [ ] Terima & kurasi gambar dari Google Drive
+- [ ] Kurasi penuh gambar dari Google Drive
 - [ ] Skrip akhir
 - [ ] Storyboard
 - [ ] Suara latar

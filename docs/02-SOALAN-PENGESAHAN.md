@@ -1,37 +1,31 @@
 # Soalan Pengesahan
 
-Jawapan kepada soalan ini akan menentukan skrip, susunan gambar dan gaya video. Bahagian A paling penting — jawab itu dahulu jika masa terhad.
+Disusun ikut keutamaan. Bahagian A paling kritikal — boleh mula produksi sebaik A dijawab.
 
-## A. Maklumat program (WAJIB)
+## A. Kritikal
 
-1. Apakah **nama penuh program** dan nama organisasi / sekolah penganjur? (Adakah "ABAH" itu nama atau singkatan program?)
-2. **Kisah sebenar bermulanya idea:** siapa yang mencetuskan idea, bila (bulan/tahun), dan apa masalah atau peristiwa yang mendorongnya?
-3. Apakah **3–5 detik penting** sepanjang perjalanan (cth. mesyuarat pertama, kelulusan, mula bina, gotong-royong besar, siap)? Sertakan tarikh anggaran.
-4. Apakah **cabaran terbesar** yang dilalui? (Ini akan jadi babak paling emosi.)
-5. Siapa **perasmi / tetamu kehormat** (gelaran penuh dan nama yang betul ejaannya)?
-6. Bila dan di mana **tarikh majlis**? (Untuk deadline dan teks penutup.)
+1. **Perasmi** — gelaran penuh dan nama (ejaan tepat). Siapa yang akan merasmikan?
+2. **Tarikh, masa & tempat majlis** — untuk deadline dan teks penutup.
+3. **Durasi** yang diperuntukkan dalam aturcara (cadangan saya 3–3.5 minit).
+4. **Suara latar** — pilih satu:
+   - (a) Rakaman suara manusia (anda / kenalan / juruacara) menggunakan skrip saya — paling natural dan sesuai untuk majlis rasmi.
+   - (b) Suara AI berkualiti tinggi (contoh ElevenLabs) — perlu akaun/kunci API berbayar; persekitaran saya sekarang tiada akses servis TTS.
+   - (c) Saya siapkan video + skrip bertanda masa, suara dimasukkan kemudian.
+5. **Gambar mana yang boleh guna?** Folder Drive bercampur. Saya cadang guna gambar WhatsApp (13/12/2026), fail zip WhatsApp, banner dan story board sahaja. Fail `pa*.PNG`, `ashwa*`, `asa*`, `fpm*`, `screen.png` saya anggap tidak berkaitan — betul?
 
-## B. Gambar & bahan
+## B. Fakta cerita (supaya skrip tepat)
 
-7. Pautan **Google Drive** — pastikan tetapan perkongsian "Anyone with the link" atau kongsi dengan akaun Google yang disambungkan.
-8. Adakah gambar sudah disusun mengikut kronologi / folder, atau saya perlu susun sendiri berdasarkan tarikh fail?
-9. Ada **logo program / organisasi** (format PNG latar lutsinar lebih baik)?
-10. Ada **klip video pendek** juga, atau gambar sahaja?
-11. Ada gambar / individu yang **mesti dimasukkan** atau **tidak boleh dipaparkan** (cth. wajah murid tanpa kebenaran)?
+6. Bila (bulan/tahun) setiap fasa berlaku: laporan media, persidangan Majlis Perundingan Masjid, kumpulan kerja, kajian, kelulusan program rintis?
+7. Nama penuh rasmi dan singkatan yang betul untuk **JPMRPB@USAS** dan semua rakan strategik (supaya tiada salah sebut dalam suara latar).
+8. Berapa orang peserta/kader SPEM kohort pertama, dan dari berapa masjid/daerah? (Angka sebenar menjadikan penutup lebih berkesan.)
+9. Repositori bernama "MONTAJ-ABAH" — adakah ayah anda terlibat dalam program ini? Jika ya, mahu beliau ditonjolkan (cth. sebagai salah seorang penggerak), atau kekal neutral?
+10. Ada **slogan / tagline** rasmi program yang wajib keluar?
 
-## C. Suara latar
+## C. Gaya & teknikal
 
-12. Pilihan suara latar:
-    - (a) **Suara AI** (lelaki / perempuan) — pantas, tetapi perlu servis TTS berbayar seperti ElevenLabs untuk kualiti elegan.
-    - (b) **Anda / rakan rakam sendiri** menggunakan skrip yang saya sediakan — paling natural dan peribadi.
-    - (c) Saya sediakan skrip + video bertanda masa sahaja, suara dimasukkan kemudian.
-13. Suara **lelaki atau perempuan**?
-14. Mahu dimulakan dengan **ucapan Islamik** (cth. Bismillah / salam) atau neutral?
-
-## D. Gaya & teknikal
-
-15. **Durasi** yang dibenarkan dalam aturcara majlis? (Cadangan: 3–4 minit.)
-16. **Tema warna** majlis (supaya video sepadan dengan backdrop dewan)?
-17. Muzik: instrumental sinematik bebas royalti (cadangan), atau ada lagu tema / lagu khusus program?
-18. Jenis skrin tayangan: projektor biasa (16:9) atau LED wall dengan nisbah lain?
-19. Mahu **sari kata** pada skrin?
+11. Setuju buka dengan **Surah At-Taubah ayat 18** (tentang memakmurkan masjid)? Atau ada ayat/hadis lain pilihan pihak penganjur?
+12. Suara latar **lelaki atau perempuan**?
+13. Muzik: instrumental Islamik bebas royalti (cadangan), atau ada nasyid/lagu rasmi?
+14. Ada fail **logo resolusi tinggi** (PNG latar lutsinar) untuk MAIPk, JAIPk, USAS dan jabatan berkaitan?
+15. Jenis skrin di dewan: projektor 16:9 atau LED wall dengan nisbah lain?
+16. Mahu **sari kata** pada skrin?
