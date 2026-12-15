@@ -33,7 +33,7 @@ ffmpeg -i ../output/video_tanpa_audio.mp4 -i ../output/muzik.wav -c:v copy -c:a 
 - [x] Semakan & kurasi gambar Google Drive (±70 gambar, 1 zip 15 MB tidak dapat dimuat turun)
 - [x] Skrip suara latar bertanda masa (2:00) + SRT
 - [x] Muzik latar instrumental
-- [x] Render draf 1 (tanpa suara latar)
-- [ ] Pengesahan sorotan Abah & ayat Al-Quran
+- [x] Render draf 1 (tanpa suara latar) — visual diluluskan 15/12/2026
+- [x] Sorotan Abah (Roslan Saad, USAS) disahkan; ayat At-Taubah:18 disemak (Tanzil + Quran.com)
 - [ ] Rakaman suara latar (oleh pihak penganjur)
 - [ ] Render akhir
