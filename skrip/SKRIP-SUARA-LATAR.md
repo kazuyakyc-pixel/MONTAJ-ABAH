@@ -15,7 +15,7 @@
 
 | # | Masa | Babak | Teks suara latar |
 |---|------|-------|------------------|
-| N01 | 0:01.5 – 0:09.0 | Pembukaan | *Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah orang yang beriman kepada Allah dan hari akhirat.* |
+| N01 | 0:01.0 – 0:09.4 | Pembukaan | Hanyasanya yang layak memakmurkan masjid-masjid Allah itu, ialah orang-orang yang beriman kepada Allah dan hari akhirat. |
 | N02 | 0:10.5 – 0:15.0 | Monumen sepi | Masjid… dibina dengan kasih, didirikan dengan doa. |
 | N03 | 0:16.5 – 0:23.5 | Monumen sepi | Namun pernah satu peringatan menyentak hati kita: *jangan biar masjid jadi monumen sepi.* |
 | N04 | 0:25.0 – 0:33.5 | 02 · Usul | Pada dua puluh lima Mei, dua ribu dua puluh empat, kebimbangan itu dibawa ke Persidangan Majlis Perundingan Masjid Negeri Perak, sebagai satu usul. |
@@ -43,4 +43,4 @@ Jumlah: ±175 patah perkataan.
 | "Jangan biar masjid jadi monumen sepi" — pencetus idea | Story Board Hala Tuju Pelan Transformasi Masjid Negeri Perak |
 | Tiga tonggak CPD (TVET Islami, Penilaian Verifikasi, Pembelajaran Sepanjang Hayat) | Story Board, fasa 05 |
 | Slogan "Bersama Melaksana, Transformasi Ummah Terjana" | Brosur & kulit buku Transformasi Masjid Negeri Perak 2026 |
-| Ayat pembukaan — Surah At-Taubah, ayat 18 | **Perlu disemak** dengan mushaf dan terjemahan rasmi sebelum tayangan |
+| Ayat pembukaan — Surah At-Taubah (9), ayat 18 (petikan awal) | Teks Arab Rasm Uthmani riwayat Hafs (Tanzil) disemak silang dengan API Quran.com (`text_uthmani` & `text_imlaei`) pada 15/12/2026 — sepadan. Terjemahan: Tafsir Pimpinan Ar-Rahman (Abdullah Muhammad Basmeih), dipetik daripada set data Tanzil. Suara latar membaca terjemahan sahaja, bukan ayat Arab. |

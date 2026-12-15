@@ -15,6 +15,7 @@
 @font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
 @font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:AmiriQuran;src:url(fonts/amiri-quran-arabic-400-normal.woff2)}
 @font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
 
 :root{--navy:#0B2A5B;--navy2:#061a3a;--gold:#C9A24B;--gold2:#E8CF8A;--ivory:#F7F3EA}
@@ -33,7 +34,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 
 .txt{position:absolute;color:var(--ivory);text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .center{left:0;right:0;text-align:center}
-.ar{font-family:Amiri;font-size:64px;line-height:1.7;color:var(--gold2);direction:rtl}
+.ar{font-family:AmiriQuran,Amiri;font-size:62px;line-height:2;color:var(--gold2);direction:rtl}
 .maksud{font-family:Cormorant;font-style:italic;font-weight:500;font-size:40px;line-height:1.4}
 .ref{font-family:Montserrat;font-weight:500;font-size:20px;letter-spacing:.45em;color:var(--gold)}
 .quote{font-family:Cormorant;font-style:italic;font-weight:600;font-size:76px;line-height:1.15}
@@ -142,10 +143,10 @@ lapis('navybg',0,10.4,{fi:2.5,fo:1.2});
 add(el(`<div class="layer"><div class="pattern"></div></div>`),0,10.4,{fi:3,fo:1.2});
 
 // BABAK 0 — pembukaan (0–10)
-teks(`<div class="txt center" style="top:300px"><div class="ar">إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ</div></div>`,1.2,9.4,{fi:2,fo:1.2,dy:10});
+teks(`<div class="txt center" style="top:300px"><div class="ar">إِنَّمَا يَعۡمُرُ مَسَٰجِدَ ٱللَّهِ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِ</div></div>`,1.2,9.4,{fi:2,fo:1.2,dy:10});
 teks(`<div class="txt center" style="top:470px"><div class="rule c" style="width:420px"></div>
-  <div class="maksud">"Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah<br>orang yang beriman kepada Allah dan hari akhirat…"</div></div>`,3.2,9.4,{fi:1.6,fo:1.2});
-teks(`<div class="txt center" style="top:690px"><div class="ref">SURAH AT-TAUBAH · AYAT 18</div></div>`,5.0,9.4,{fi:1.2,fo:1.2});
+  <div class="maksud" style="font-size:38px">"Hanyasanya yang layak memakmurkan (menghidupkan) masjid-masjid Allah itu<br>ialah orang-orang yang beriman kepada Allah dan hari akhirat…"</div></div>`,3.2,9.4,{fi:1.6,fo:1.2});
+teks(`<div class="txt center" style="top:700px"><div class="ref">SURAH AT-TAUBAH · AYAT 18 (PETIKAN)</div></div>`,5.0,9.4,{fi:1.2,fo:1.2});
 
 // BABAK 1 — monumen sepi (9.6–24.5)
 foto('b1_masjid',9.6,15.9,{z0:1.02,z1:1.14,y0:1,y1:-1,sepia:[.85,.55],fi:1.6});
