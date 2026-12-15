@@ -4,7 +4,9 @@
 **Di bawah:** Pelan Transformasi Masjid Negeri Perak
 **Rakan strategik (berdasarkan logo dalam banner & story board):** MAIPk, JAIPk, USAS, Jabatan Pembangunan Modal Insan Perak Darul Ridzuan *(singkatan & nama penuh perlu disahkan)*
 
-> Status: **DRAF 2** — sudah disesuaikan dengan bahan dalam Google Drive (banner, story board, gambar mesyuarat & taklimat).
+> Status: **DRAF 3 — versi produksi 2 minit.** Garis masa & skrip muktamad ada dalam `skrip/SKRIP-SUARA-LATAR.md`; struktur di bawah ialah konsep asal 3–4 minit.
+>
+> Status asal: **DRAF 2** — sudah disesuaikan dengan bahan dalam Google Drive (banner, story board, gambar mesyuarat & taklimat).
 > Teks dalam [kurungan segi empat] menunggu pengesahan. Lihat `docs/02-SOALAN-PENGESAHAN.md`.
 
 ---

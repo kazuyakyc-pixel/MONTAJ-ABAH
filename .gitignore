@@ -1,0 +1,6 @@
+# Gambar & video mengandungi wajah individu — tidak dimuat naik ke repo public tanpa izin
+produksi/assets/
+produksi/node_modules/
+output/
+*.mp4
+*.wav

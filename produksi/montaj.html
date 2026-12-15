@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Montaj SPEM</title>
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+
+:root{--navy:#0B2A5B;--navy2:#061a3a;--gold:#C9A24B;--gold2:#E8CF8A;--ivory:#F7F3EA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.navybg{background:radial-gradient(ellipse at 50% 45%,#123a78 0%,var(--navy) 45%,var(--navy2) 100%)}
+.pattern{position:absolute;inset:0;opacity:.10;background-image:
+  repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 60px),
+  repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 60px)}
+.shade-bottom{background:linear-gradient(to top,rgba(4,14,32,.92) 0%,rgba(4,14,32,.55) 38%,rgba(0,0,0,0) 65%)}
+.shade-left{background:linear-gradient(to right,rgba(4,14,32,.92) 0%,rgba(4,14,32,.6) 35%,rgba(0,0,0,0) 62%)}
+.shade-all{background:rgba(4,14,32,.55)}
+
+.txt{position:absolute;color:var(--ivory);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.center{left:0;right:0;text-align:center}
+.ar{font-family:Amiri;font-size:64px;line-height:1.7;color:var(--gold2);direction:rtl}
+.maksud{font-family:Cormorant;font-style:italic;font-weight:500;font-size:40px;line-height:1.4}
+.ref{font-family:Montserrat;font-weight:500;font-size:20px;letter-spacing:.45em;color:var(--gold)}
+.quote{font-family:Cormorant;font-style:italic;font-weight:600;font-size:76px;line-height:1.15}
+.kicker{font-family:Montserrat;font-weight:600;font-size:20px;letter-spacing:.42em;color:var(--gold)}
+.tarikh{font-family:Cinzel;font-weight:700;font-size:92px;line-height:1;color:var(--gold2);letter-spacing:.04em}
+.tajuk{font-family:Cinzel;font-weight:600;font-size:40px;line-height:1.25;letter-spacing:.03em}
+.ket{font-family:Montserrat;font-weight:300;font-size:27px;line-height:1.45;color:#e9e3d4}
+.rule{height:2px;background:linear-gradient(to right,var(--gold),rgba(201,162,75,0));margin:22px 0}
+.rule.c{margin:26px auto;background:linear-gradient(to right,rgba(201,162,75,0),var(--gold),rgba(201,162,75,0))}
+
+/* lencana fasa */
+.badge{position:absolute;left:90px;top:70px;display:flex;align-items:center;gap:22px}
+.badge .no{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:Cinzel;font-weight:700;font-size:38px;color:var(--navy2);
+  background:radial-gradient(circle at 35% 30%,#f6e3a8,#C9A24B 60%,#9c7a2e);box-shadow:0 0 0 3px rgba(232,207,138,.35),0 6px 24px rgba(0,0,0,.5)}
+.badge .lbl{font-family:Montserrat;font-weight:600;font-size:20px;letter-spacing:.38em;color:var(--ivory);padding:10px 18px 10px 22px;border-radius:8px;background:rgba(6,26,58,.78)}
+
+/* kad logo */
+.cards{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:70px}
+.card{width:380px;height:380px;border-radius:22px;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  box-shadow:0 0 0 2px var(--gold),0 20px 60px rgba(0,0,0,.45);opacity:0}
+.card img{height:200px;max-width:260px;object-fit:contain;mix-blend-mode:multiply}
+.card .duo{display:flex;gap:18px;align-items:center}
+.card .duo img{height:150px;max-width:150px}
+.card .nm{font-family:Cinzel;font-weight:700;font-size:30px;color:var(--navy);letter-spacing:.06em}
+
+/* tiga tonggak */
+.tonggak{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:40px}
+.tonggak div{width:480px;padding:22px 26px;border:1.5px solid rgba(201,162,75,.7);border-radius:14px;background:rgba(6,26,58,.6);
+  font-family:Montserrat;font-weight:500;font-size:24px;line-height:1.35;color:var(--ivory);text-align:center;opacity:0}
+
+/* lower third */
+.l3{position:absolute;left:110px;bottom:120px;padding:20px 34px 22px 30px;border-left:4px solid var(--gold);
+  background:linear-gradient(to right,rgba(6,26,58,.9),rgba(6,26,58,.55) 80%,rgba(6,26,58,0))}
+.l3 .n{font-family:Cinzel;font-weight:700;font-size:44px;color:var(--gold2)}
+.l3 .j{font-family:Montserrat;font-weight:400;font-size:24px;color:var(--ivory);margin-top:6px}
+
+.ribbon{display:inline-block;padding:10px 46px;margin-top:14px;font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:.18em;color:var(--navy2);
+  background:linear-gradient(90deg,#9c7a2e,#E8CF8A 30%,#C9A24B 70%,#9c7a2e);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+.logorow{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:60px;align-items:center}
+.logorow .chip{height:110px;padding:10px 18px;border-radius:12px;background:rgba(247,243,234,.95);display:flex;align-items:center}
+.logorow img{height:90px;mix-blend-mode:multiply}
+.tmnp{width:230px;height:230px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto;
+  box-shadow:0 0 0 4px var(--gold),0 0 60px rgba(232,207,138,.35)}
+.tmnp img{width:200px;height:200px;object-fit:contain;mix-blend-mode:multiply}
+
+#fx,#grain{position:absolute;inset:0;pointer-events:none}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#sweep{position:absolute;inset:-20%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(105deg,rgba(0,0,0,0) 35%,rgba(232,207,138,.55) 50%,rgba(0,0,0,0) 65%)}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none;opacity:1}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- utiliti ----------
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      // easeInOutCubic
+const easeOut=t=>1-Math.pow(1-t,3);
+const stage=document.getElementById('stage');
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+// kelegapan: masuk di [s, s+fi], keluar di [e-fo, e]
+function env(t,s,e,fi=1,fo=1){if(t<s||t>e)return 0;return Math.min(fi?clamp((t-s)/fi):1,fo?clamp((e-t)/fo):1);}
+
+const L=[]; // senarai lapisan: {node,s,e,fi,fo,update(t,p,o)}
+function add(node,s,e,opt={}){stage.appendChild(node);L.push({node,s,e,fi:opt.fi??1,fo:opt.fo??1,update:opt.update});return node;}
+
+// ---------- foto dengan Ken Burns ----------
+function foto(src,s,e,o={}){
+  const n=el(`<div class="layer photo"><img src="assets/${src}.jpg"></div>`);
+  const img=n.querySelector('img');
+  const z0=o.z0??1.0,z1=o.z1??1.12,x0=o.x0??0,x1=o.x1??0,y0=o.y0??0,y1=o.y1??0,sep=o.sepia??0;
+  add(n,s,e,{fi:o.fi??1.0,fo:o.fo??1.0,update:(t,p)=>{
+    const k=ease(p);
+    img.style.transform=`scale(${lerp(z0,z1,k)}) translate(${lerp(x0,x1,k)}%,${lerp(y0,y1,k)}%)`;
+    const sp=typeof sep==='number'?sep:lerp(sep[0],sep[1],k);
+    img.style.filter=sp?`sepia(${sp}) saturate(${1-sp*.55}) contrast(1.05) brightness(${1-sp*.12})`:'';
+  }});
+  return n;
+}
+function lapis(cls,s,e,o={}){return add(el(`<div class="layer ${cls}"></div>`),s,e,o);}
+// teks: naik perlahan + kabur hilang
+function teks(html,s,e,o={}){
+  const n=el(`<div class="layer">${html}</div>`);
+  const dy=o.dy??24;
+  add(n,s,e,{fi:o.fi??1.2,fo:o.fo??.9,update:(t,p,op)=>{
+    const ki=easeOut(clamp((t-s)/(o.fi??1.2)));
+    n.style.transform=`translateY(${(1-ki)*dy}px)`;
+    n.style.filter=`blur(${(1-ki)*6}px)`;
+  }});
+  return n;
+}
+function lencana(no,lbl,s,e){return teks(`<div class="badge"><div class="no">${no}</div><div class="lbl">${lbl}</div></div>`,s,e,{dy:0,fi:.9});}
+function bab(tarikh,tajuk,ket,s,e){
+  return teks(`<div class="txt" style="left:110px;bottom:120px;width:1100px">
+    <div class="tarikh">${tarikh}</div><div class="rule" style="width:520px"></div>
+    <div class="tajuk">${tajuk}</div><div class="ket" style="margin-top:12px">${ket}</div></div>`,s,e);
+}
+
+// =====================================================================
+//  GARIS MASA (saat) — jumlah 120 s
+// =====================================================================
+lapis('navybg',0,10.4,{fi:2.5,fo:1.2});
+add(el(`<div class="layer"><div class="pattern"></div></div>`),0,10.4,{fi:3,fo:1.2});
+
+// BABAK 0 — pembukaan (0–10)
+teks(`<div class="txt center" style="top:300px"><div class="ar">إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ</div></div>`,1.2,9.4,{fi:2,fo:1.2,dy:10});
+teks(`<div class="txt center" style="top:470px"><div class="rule c" style="width:420px"></div>
+  <div class="maksud">"Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah<br>orang yang beriman kepada Allah dan hari akhirat…"</div></div>`,3.2,9.4,{fi:1.6,fo:1.2});
+teks(`<div class="txt center" style="top:690px"><div class="ref">SURAH AT-TAUBAH · AYAT 18</div></div>`,5.0,9.4,{fi:1.2,fo:1.2});
+
+// BABAK 1 — monumen sepi (9.6–24.5)
+foto('b1_masjid',9.6,15.9,{z0:1.02,z1:1.14,y0:1,y1:-1,sepia:[.85,.55],fi:1.6});
+teks(`<div class="txt center" style="top:430px"><div class="kicker">MASJID · DIBINA DENGAN KASIH · DIDIRIKAN DENGAN DOA</div></div>`,10.8,15.4,{fi:1.4});
+foto('b1_akhbar_kiri',15.4,20.6,{z0:1.0,z1:1.22,x0:0,x1:-6,y0:0,y1:6,sepia:.65});
+foto('b1_akhbar_kanan',20.0,24.8,{z0:1.08,z1:1.0,sepia:.5});
+lapis('shade-bottom',15.6,24.6,{fi:1.2});
+lencana('01','PENCETUS IDEA',15.8,24.4);
+teks(`<div class="txt center" style="bottom:130px"><div class="quote">"Jangan biar masjid jadi monumen sepi."</div>
+  <div class="rule c" style="width:360px"></div><div class="ket">— Laporan media yang mencetuskan idea transformasi</div></div>`,16.6,24.2,{fi:1.6});
+
+// BABAK 2 — usul di persidangan (24–40)
+foto('b2_a',24.0,30.6,{z0:1.12,z1:1.0,x0:2,x1:-1});
+foto('b2_b',30.0,35.6,{z0:1.0,z1:1.1,x0:-1,x1:2});
+foto('b2_c',35.0,40.6,{z0:1.04,z1:1.14,y0:1,y1:-1});
+lapis('shade-left',24.2,34.0,{fi:1.2});
+lencana('02','USUL TRANSFORMASI',24.6,40.0);
+bab('25 MEI 2024','Usul 7 · Persidangan Majlis<br>Perundingan Masjid Negeri Perak ke-2','Usul transformasi masjid berpandukan SKPK<br>dibentangkan buat kali pertama.',25.2,33.6);
+
+// BABAK 3 — kumpulan kerja strategik (40–56)
+foto('b3_a',40.0,46.0,{z0:1.0,z1:1.12,x0:0,x1:-2});
+foto('b3_b',45.4,50.8,{z0:1.1,z1:1.0});
+lapis('shade-left',40.2,49.6,{fi:1.2});
+lencana('03','KUMPULAN KERJA',40.6,50.4);
+bab('29 OGOS 2024','Pembentukan Kumpulan<br>Kerja Strategik','JAIPk · MAIPk · Jabatan Pengurusan Masjid<br>Raja Permaisuri Bainun, USAS',41.2,49.4);
+lapis('navybg',50.2,56.6,{fi:1.0});
+add(el(`<div class="layer"><div class="pattern"></div></div>`),50.2,56.6,{fi:1.0});
+(function(){
+  const n=el(`<div class="layer"><div class="cards">
+    <div class="card"><img src="assets/logo_jaipk.png"><div class="nm">JAIPk</div></div>
+    <div class="card"><img src="assets/logo_maipk.png"><div class="nm">MAIPk</div></div>
+    <div class="card"><div class="duo"><img src="assets/logo_usas.png"><img src="assets/logo_jpmrpb.png"></div><div class="nm">JPMRPB @ USAS</div></div>
+  </div></div>`);
+  const cards=[...n.querySelectorAll('.card')];
+  add(n,50.6,56.4,{fi:.01,fo:.9,update:t=>cards.forEach((c,i)=>{const k=easeOut(clamp((t-50.9-i*.45)/1.0));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*40}px) scale(${.94+.06*k})`;})});
+})();
+teks(`<div class="txt center" style="top:150px"><div class="tajuk" style="font-size:46px">Tiga Institusi · Satu Hala Tuju</div></div>`,51.0,56.4,{fi:1.2});
+teks(`<div class="txt center" style="top:745px"><div class="rule c" style="width:420px"></div><div class="ket">Disatukan oleh satu usul — memartabatkan institusi masjid Negeri Perak</div></div>`,52.6,56.4,{fi:1.2});
+
+// BABAK 4 — fasa kajian (56–80)
+foto('b4_a',56.2,62.0,{z0:1.0,z1:1.12,y0:-1,y1:1});
+foto('b4_b',61.4,66.6,{z0:1.12,z1:1.0,x0:-2,x1:1});
+lapis('shade-left',56.4,66.2,{fi:1.2});
+lencana('04','KAJIAN & KERANGKA',56.6,79.6);
+bab('SEPT 2024 – DIS 2025','Fasa Kajian Pelan Transformasi','Bersama CIAST & Jabatan Pembangunan Kemahiran —<br>berpandukan Standard Kemahiran Pekerjaan Kebangsaan',57.2,65.8);
+foto('abah_a',66.0,71.6,{z0:1.0,z1:1.1,x0:1,x1:-1});
+foto('abah_b',71.0,75.6,{z0:1.08,z1:1.0});
+lapis('shade-bottom',66.2,75.4,{fi:1.0});
+teks(`<div class="l3"><div class="n">Roslan Saad</div><div class="j">Universiti Sultan Azlan Shah</div></div>`,67.0,75.0,{fi:1.0,dy:0});
+foto('b4_d',75.0,80.6,{z0:1.0,z1:1.1});
+lapis('shade-left',75.2,80.4,{fi:1.0});
+bab('8 DIS 2025','Laporan Kajian Dibentangkan','Bahagian Pengurusan Masjid, JAIPk',75.6,80.2);
+
+// BABAK 5 — program rintis (80–100)
+foto('b5_a',80.0,85.4,{z0:1.0,z1:1.1});
+foto('b5_b',84.8,88.8,{z0:1.1,z1:1.0,fi:.8,fo:.8});
+foto('b5_c',88.2,91.8,{z0:1.0,z1:1.08,fi:.7,fo:.7});
+foto('b5_d',91.2,94.8,{z0:1.08,z1:1.0,fi:.7,fo:.7});
+lapis('shade-left',80.2,88.4,{fi:1.0});
+lencana('05','PROGRAM RINTIS',80.4,94.4);
+bab('24 FEB 2026','Kelulusan Program Rintis<br>Pemerkasaan Modal Insan','Program Rintis Transformasi Masjid Negeri Perak',81.0,88.2);
+lapis('navybg',94.4,101.0,{fi:.8});
+add(el(`<div class="layer"><div class="pattern"></div></div>`),94.4,101.0,{fi:.8});
+teks(`<div class="txt center" style="top:250px"><div class="kicker">DI BARISAN HADAPAN</div></div>`,94.8,100.8,{fi:1.0});
+teks(`<div class="txt center" style="top:320px"><div class="tajuk" style="font-size:72px;line-height:1.15">Skim Pengkaderan<br>Eksekutif Masjid</div>
+  <div class="ribbon">NEGERI PERAK</div></div>`,95.4,100.8,{fi:1.4,dy:30});
+(function(){
+  const n=el(`<div class="layer"><div class="tonggak">
+    <div>Latihan Persijilan<br>Kemahiran TVET Islami</div>
+    <div>Pembangunan Personel<br>Penilaian Verifikasi</div>
+    <div>Pembelajaran<br>Sepanjang Hayat</div></div></div>`);
+  const ds=[...n.querySelectorAll('.tonggak div')];
+  add(n,96.6,100.8,{fi:.01,fo:.9,update:t=>ds.forEach((d,i)=>{const k=easeOut(clamp((t-96.8-i*.35)/.9));d.style.opacity=k;d.style.transform=`translateY(${(1-k)*24}px)`;})});
+})();
+
+// BABAK 6 — hari ini (100.4–120)
+foto('b6_a',100.4,106.2,{z0:1.0,z1:1.1,fi:1.2});
+foto('b6_c',105.6,111.0,{z0:1.1,z1:1.0,x0:1,x1:-1});
+lapis('shade-bottom',100.6,110.6,{fi:1.2});
+teks(`<div class="txt center" style="bottom:140px"><div class="tajuk" style="font-size:54px">Hari Ini, Kader Pertama Melangkah Masuk</div>
+  <div class="rule c" style="width:420px"></div><div class="ket">Amanah memakmurkan masjid Negeri Perak</div></div>`,101.4,110.4,{fi:1.4});
+lapis('navybg',110.4,120,{fi:1.2,fo:.01});
+add(el(`<div class="layer"><div class="pattern"></div></div>`),110.4,120,{fi:1.2,fo:.01});
+teks(`<div class="txt center" style="top:90px"><div class="tmnp"><img src="assets/logo_tmnp.png"></div></div>`,110.8,120,{fi:1.4,fo:.01,dy:0});
+teks(`<div class="txt center" style="top:370px"><div class="maksud" style="font-size:46px;color:var(--gold2)">"Bersama Melaksana, Transformasi Ummah Terjana"</div></div>`,111.6,120,{fi:1.4,fo:.01});
+teks(`<div class="txt center" style="top:480px"><div class="rule c" style="width:520px"></div>
+  <div class="tarikh" style="font-size:84px;color:var(--ivory)">SELAMAT DATANG</div>
+  <div class="ket" style="margin-top:22px;font-size:30px">Sesi Pendaftaran dan Kursus Induksi<br><b style="font-weight:600;color:var(--gold2)">Skim Pengkaderan Eksekutif Masjid Negeri Perak</b></div></div>`,112.8,120,{fi:1.6,fo:.01});
+teks(`<div class="logorow">
+  <div class="chip"><img src="assets/logo_jaipk.png"></div><div class="chip"><img src="assets/logo_maipk.png"></div>
+  <div class="chip"><img src="assets/logo_usas.png"></div><div class="chip"><img src="assets/logo_jpmrpb.png"></div></div>`,114.2,120,{fi:1.4,fo:.01,dy:16});
+
+// ---------- kesan global ----------
+const sweep=el('<div id="sweep"></div>');stage.appendChild(sweep);
+const fx=el('<canvas id="fx" width="1920" height="1080"></canvas>');stage.appendChild(fx);
+const vig=el('<div id="vignette"></div>');stage.appendChild(vig);
+const grain=el('<canvas id="grain" width="960" height="540" style="width:1920px;height:1080px;opacity:.07"></canvas>');stage.appendChild(grain);
+const fade=el('<div id="fade"></div>');stage.appendChild(fade);
+const SWEEPS=[9.4,50.3,94.5,110.6];
+// zarah emas (deterministik)
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const P=[...Array(70)].map(()=>({x:rnd()*1920,y:rnd()*1080,r:.8+rnd()*2.4,v:8+rnd()*22,ph:rnd()*6.28,w:.3+rnd()*.9}));
+const ctx=fx.getContext('2d'),gctx=grain.getContext('2d'),gimg=gctx.createImageData(960,540);
+const ZARAH=[[0,10.6],[50.2,56.8],[94.4,101],[110.4,120]];
+
+window.render=function(t){
+  for(const l of L){
+    const o=env(t,l.s,l.e,l.fi,l.fo);
+    l.node.style.opacity=o;
+    l.node.style.display=o>0?'block':'none';
+    if(o>0&&l.update)l.update(t,clamp((t-l.s)/(l.e-l.s)),o);
+  }
+  // sapuan cahaya emas
+  let sw=0,sx=0;for(const s of SWEEPS){const p=(t-s)/1.6;if(p>=0&&p<=1){sw=Math.sin(p*Math.PI)*.9;sx=lerp(-60,60,p);}}
+  sweep.style.opacity=sw;sweep.style.transform=`translateX(${sx}%)`;
+  // zarah
+  ctx.clearRect(0,0,1920,1080);
+  let za=0;for(const[a,b] of ZARAH)za=Math.max(za,env(t,a,b,1.5,1.2));
+  if(za>0){for(const p of P){const y=((p.y-p.v*t)%1080+1080)%1080,x=p.x+Math.sin(t*p.w+p.ph)*18;
+    const a=za*(.35+.45*Math.sin(t*1.3*p.w+p.ph));
+    ctx.beginPath();ctx.arc(x,y,p.r,0,6.283);ctx.fillStyle=`rgba(232,207,138,${clamp(a)})`;ctx.shadowColor='rgba(232,207,138,.9)';ctx.shadowBlur=8;ctx.fill();}}
+  // grain filem
+  let s2=Math.floor(t*30)*9301+49297;const d=gimg.data;
+  for(let i=0;i<d.length;i+=4){s2=(s2*1103515245+12345)&0x7fffffff;const v=s2&255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
+  gctx.putImageData(gimg,0,0);
+  // pudar masuk dari hitam & pudar keluar ke hitam
+  fade.style.opacity=Math.max(1-clamp(t/1.4),clamp((t-118.4)/1.6));
+};
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+render(0);
+</script>
+</body>
+</html>

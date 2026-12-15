@@ -1,5 +1,17 @@
 # Soalan Pengesahan
 
+## Jawapan diterima (15/12/2026)
+
+| Soalan | Jawapan |
+|--------|---------|
+| Perasmi | Tiada — penutup guna ucapan "Selamat Datang" umum |
+| Durasi | **2 minit** |
+| Suara latar | **(c)** Video disiapkan dahulu, suara dimasukkan kemudian — skrip bertanda masa disediakan |
+| Bahan | Gambar WhatsApp, fail zip, banner & story board sahaja |
+| Ayah terlibat | **Ya**, mahu ditonjolkan — identiti perlu disahkan |
+
+---
+
 Disusun ikut keutamaan. Bahagian A paling kritikal — boleh mula produksi sebaik A dijawab.
 
 ## A. Kritikal
