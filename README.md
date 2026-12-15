@@ -45,4 +45,4 @@ ffmpeg -i video_tanpa_audio.mp4 -i audio_akhir.wav -map 0:v -map 1:a -c:v libx26
 - [x] Render draf 1 (tanpa suara latar) — visual diluluskan 15/12/2026
 - [x] Sorotan Abah (Roslan Saad, USAS) disahkan; ayat At-Taubah:18 disemak (Tanzil + Quran.com)
 - [x] Rakaman suara latar — dijana di AI Studio (Gemini TTS), dimuat naik 15/12/2026
-- [x] Render akhir 15/12/2026 — `montaj_spem_akhir.mp4` (1080p, 120 s, suara + muzik). Video tidak disimpan di repo (repo awam)
+- [x] Render akhir 15/12/2026, disahkan penganjur — `montaj_spem_akhir.mp4` (1080p, 120 s, suara + muzik). Video tidak disimpan di repo (repo awam)
