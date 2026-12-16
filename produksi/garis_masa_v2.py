@@ -10,7 +10,7 @@ import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skrip_v2 import BARIS
 
-MULA = 2.6        # suara pertama bermula (degup jantung sebelum itu)
+MULA = float(os.environ.get("MULA", 2.6))   # suara pertama bermula (degup jantung sebelum itu)
 HUJUNG = 5.5      # tahan selepas ayat terakhir
 KADAR = 5.56      # suku kata sesaat (diukur daripada suara v1)
 
