@@ -18,6 +18,12 @@ Versi pertama dikomen "mendatar". Versi ini lebih pendek setiap ayat, kurang tar
 Baca dalam Bahasa Melayu Malaysia standard, bukan loghat Indonesia. Suara lelaki yang hangat, berwibawa dan penuh semangat, seperti pencerita treler dokumentari sinematik untuk majlis rasmi. Jangan mendatar: ubah tempo dan nada mengikut makna. Ayat pembukaan dibaca perlahan dan berat, seolah-olah membuka satu kisah besar. Ayat Al-Quran dibaca dengan khusyuk dan tenang. Bahagian perjalanan dibaca dengan rentak yang semakin laju dan yakin. Angka dan frasa penting diberi tekanan yang jelas. Pada "Inilah dia…" berhenti sejenak, kemudian sebut nama skim dengan bangga dan lantang. Ayat penutup dibaca perlahan, hangat dan bermakna. Jeda pada elipsis lebih panjang daripada koma. Berhenti senyap sekurang-kurangnya dua saat di antara setiap perenggan.
 ```
 
+### Kotak 1B — Style instructions versi lebih bersemangat (digunakan untuk rakaman 16/12/2026, Style: Energetic)
+
+```
+Baca dalam Bahasa Melayu Malaysia standard, bukan loghat Indonesia. Suara lelaki yang dalam, berwibawa dan bersemangat, seperti pencerita treler filem epik atau dokumentari sinematik untuk majlis perasmian besar. Penuh emosi dan keyakinan, langsung tidak mendatar. Ayat pertama dibaca perlahan, berat dan dramatik, dengan tekanan kuat pada angka pembukaan. Ayat Al-Quran dibaca khusyuk, tenang dan penuh hormat. Mulai "Usul itu disambut", tempo semakin laju dan bertenaga seperti kisah perjuangan. Setiap angka disebut dengan tegas dan bangga: "Enam belas bulan", "Lima puluh peserta", "Tiga bulan", "Dua sijil". Pada "akhirnya diluluskan", suara naik dengan rasa lega dan kemenangan. Pada "Inilah dia…" berhenti dua saat, kemudian sebut "Skim Pengkaderan Eksekutif Masjid Negeri Perak" dengan lantang, megah dan penuh kebanggaan, seperti pengumuman besar. Ayat "Dan ini baru permulaan" dibaca dengan semangat memandang ke hadapan. Ayat penutup dibaca perlahan, hangat dan menyentuh hati. Jeda pada elipsis lebih panjang daripada koma. Berhenti senyap sekurang-kurangnya dua saat di antara setiap perenggan.
+```
+
 ### Kotak 2 — Teks (17 perenggan)
 
 ```
