@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Montaj SPEM v2</title>
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:AmiriQuran;src:url(fonts/amiri-quran-arabic-400-normal.woff2)}
+
+:root{--navy:#0B2A5B;--navy2:#061a3a;--ink:#040e20;--gold:#D4AF5A;--gold2:#F2DC9C;--ivory:#FBF7EE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#cam{position:absolute;inset:0;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.navybg{background:radial-gradient(ellipse at 50% 42%,#15407f 0%,var(--navy) 45%,var(--navy2) 100%)}
+.inkbg{background:radial-gradient(ellipse at 50% 50%,#0c2550 0%,#040e20 70%)}
+.pattern{position:absolute;inset:0;opacity:.09;background-image:
+  repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 64px),
+  repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 64px)}
+/* skrim kontras — teks tidak lagi 'tenggelam' */
+.sk-bawah{background:linear-gradient(to top,rgba(4,14,32,.96) 0%,rgba(4,14,32,.78) 30%,rgba(4,14,32,.25) 55%,rgba(0,0,0,0) 70%)}
+.sk-kiri{background:linear-gradient(to right,rgba(4,14,32,.95) 0%,rgba(4,14,32,.8) 34%,rgba(4,14,32,.2) 62%,rgba(0,0,0,0) 75%)}
+.sk-penuh{background:rgba(4,14,32,.62)}
+.sk-atas{background:linear-gradient(to bottom,rgba(4,14,32,.9) 0%,rgba(4,14,32,.4) 22%,rgba(0,0,0,0) 34%)}
+
+.txt{position:absolute;color:var(--ivory);text-shadow:0 3px 6px rgba(0,0,0,.55),0 6px 30px rgba(0,0,0,.6)}
+.c{left:0;right:0;text-align:center}
+.cin{font-family:Cinzel;font-weight:700;letter-spacing:.02em}
+.mon{font-family:Montserrat}
+.emas{color:var(--gold2)}
+.grad{background:linear-gradient(180deg,#fff6da 0%,#F2DC9C 45%,#C99A3E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.kicker{font-family:Montserrat;font-weight:600;font-size:36px;letter-spacing:.32em;color:var(--gold2)}
+.garis{height:4px;width:520px;background:linear-gradient(90deg,var(--gold),rgba(212,175,90,0));margin:26px 0}
+.garis.t{margin:28px auto;background:linear-gradient(90deg,rgba(212,175,90,0),var(--gold),rgba(212,175,90,0))}
+.ket{font-family:Montserrat;font-weight:500;font-size:40px;line-height:1.38;color:#f3eee2}
+.ket2{font-family:Montserrat;font-weight:500;font-size:34px;line-height:1.4;color:#e6dfcf}
+.sumber{font-family:Montserrat;font-weight:500;font-size:26px;letter-spacing:.06em;color:#d9cfb6}
+
+/* lencana fasa — lebih besar & berlatar pejal */
+.badge{position:absolute;left:84px;top:66px;display:flex;align-items:center;gap:22px}
+.badge .no{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:Cinzel;font-weight:700;font-size:48px;color:var(--navy2);
+  background:radial-gradient(circle at 35% 30%,#fbe9b4,#D4AF5A 60%,#9c7a2e);box-shadow:0 0 0 4px rgba(242,220,156,.35),0 8px 30px rgba(0,0,0,.55)}
+.badge .lbl{font-family:Montserrat;font-weight:600;font-size:32px;letter-spacing:.24em;color:var(--ivory);padding:14px 26px;border-radius:10px;
+  background:rgba(4,14,32,.88);border:2px solid rgba(212,175,90,.6)}
+
+/* blok tarikh */
+.blok{position:absolute;left:110px;bottom:110px;width:1300px}
+.tarikh{font-family:Cinzel;font-weight:700;font-size:150px;line-height:.95;letter-spacing:.02em}
+.tajuk{font-family:Cinzel;font-weight:700;font-size:66px;line-height:1.12}
+
+/* panel pejal */
+.panel{display:inline-block;padding:26px 40px;border-radius:14px;background:rgba(4,14,32,.86);border-left:8px solid var(--gold);text-align:left}
+
+/* kad logo */
+.cards{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:70px}
+.card{width:450px;height:450px;border-radius:26px;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  box-shadow:0 0 0 3px var(--gold),0 24px 70px rgba(0,0,0,.55);opacity:0}
+.card img{height:240px;max-width:320px;object-fit:contain;mix-blend-mode:multiply}
+.card .duo{display:flex;gap:20px;align-items:center}
+.card .duo img{height:180px;max-width:180px}
+.card .nm{font-family:Cinzel;font-weight:700;font-size:40px;color:var(--navy);letter-spacing:.04em}
+
+/* kad foto (gambar potret/poster) */
+.kadfoto{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border:12px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+
+/* statistik */
+.stat{position:absolute;top:250px;left:0;right:0;display:flex;justify-content:center;gap:60px}
+.stat .s{width:520px;text-align:center;opacity:0}
+.stat .n{font-family:Cinzel;font-weight:700;font-size:250px;line-height:1}
+.stat .u{font-family:Cinzel;font-weight:700;font-size:54px;line-height:1.15;color:var(--ivory);margin-top:8px}
+.stat .d{font-family:Montserrat;font-weight:500;font-size:30px;line-height:1.4;color:#e6dfcf;margin-top:18px}
+.stat .s+.s{border-left:2px solid rgba(212,175,90,.45)}
+
+/* tonggak SPEM */
+.tonggak{position:absolute;left:0;right:0;top:770px;display:flex;justify-content:center;gap:40px}
+.tonggak div{width:540px;padding:26px 28px;border:2px solid rgba(212,175,90,.8);border-radius:16px;background:rgba(4,14,32,.82);
+  font-family:Montserrat;font-weight:600;font-size:34px;line-height:1.3;color:var(--ivory);text-align:center;opacity:0}
+.ribbon{display:inline-block;padding:14px 64px;margin-top:22px;font-family:Cinzel;font-weight:700;font-size:58px;letter-spacing:.18em;color:var(--navy2);
+  background:linear-gradient(90deg,#9c7a2e,#F2DC9C 30%,#D4AF5A 70%,#9c7a2e);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+
+/* lower third */
+.l3{position:absolute;left:110px;bottom:120px;padding:26px 46px 28px 36px;border-left:8px solid var(--gold);border-radius:0 14px 14px 0;background:rgba(4,14,32,.9)}
+.l3 .n{font-family:Cinzel;font-weight:700;font-size:72px;line-height:1}
+.l3 .j{font-family:Montserrat;font-weight:500;font-size:38px;color:var(--ivory);margin-top:12px}
+
+/* cop LULUS */
+.cop{position:absolute;right:170px;top:200px;padding:22px 46px;border:8px solid var(--gold2);border-radius:18px;
+  font-family:Cinzel;font-weight:700;font-size:96px;letter-spacing:.08em;color:var(--gold2);background:rgba(4,14,32,.55);transform-origin:50% 50%}
+
+.logorow{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;gap:50px;align-items:center}
+.logorow .chip{height:140px;padding:12px 22px;border-radius:14px;background:rgba(251,247,238,.97);display:flex;align-items:center}
+.logorow img{height:114px;mix-blend-mode:multiply}
+.tmnp{width:260px;height:260px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto;
+  box-shadow:0 0 0 5px var(--gold),0 0 80px rgba(242,220,156,.4)}
+.tmnp img{width:200px;height:200px;object-fit:contain;border-radius:50%}
+
+.kw span{display:inline-block;opacity:0;margin:0 .04em}
+
+/* ekosistem */
+#eko svg{position:absolute;left:0;top:0}
+.nod{position:absolute;width:230px;text-align:center;opacity:0}
+.nod .b{width:156px;height:156px;margin:0 auto;border-radius:50%;background:rgba(4,14,32,.9);border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 40px rgba(242,220,156,.25)}
+.nod .l{font-family:Montserrat;font-weight:600;font-size:36px;line-height:1.15;color:var(--ivory);margin-top:16px;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+
+#fx,#grain{position:absolute;inset:0;pointer-events:none}
+#leak{position:absolute;inset:-10%;pointer-events:none;mix-blend-mode:screen;opacity:.16}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.6) 100%)}
+#sweep{position:absolute;inset:-20%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(105deg,rgba(0,0,0,0) 36%,rgba(242,220,156,.6) 50%,rgba(0,0,0,0) 64%)}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#fff8e2 0%,#F2DC9C 45%,rgba(212,175,90,.6) 100%)}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none;opacity:1}
+</style>
+</head>
+<body>
+<div id="cam"><div id="stage"></div></div>
+<script src="cue.js"></script>
+<script>
+// ---------- utiliti ----------
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeOut=t=>1-Math.pow(1-t,3);
+const backOut=t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+const stage=document.getElementById('stage');
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function env(t,s,e,fi=1,fo=1){if(t<s||t>e)return 0;return Math.min(fi?clamp((t-s)/fi):1,fo?clamp((e-t)/fo):1);}
+const L=[];
+function add(node,s,e,opt={}){stage.appendChild(node);L.push({node,s,e,fi:opt.fi??1,fo:opt.fo??1,update:opt.update});return node;}
+
+const C=CUE.cue,E=CUE.ev,TOTAL=CUE.total;
+const S=id=>C[id][0],T=id=>C[id][1];
+
+// ---------- foto (Ken Burns) ----------
+function foto(src,s,e,o={}){
+  const n=el(`<div class="layer photo"><img src="assets2/${src}.jpg"></div>`);
+  const img=n.querySelector('img');
+  const z0=o.z0??1.0,z1=o.z1??1.1,x0=o.x0??0,x1=o.x1??0,y0=o.y0??0,y1=o.y1??0;
+  add(n,s,e,{fi:o.fi??.8,fo:o.fo??.8,update:(t,p)=>{
+    const k=ease(p);let z=lerp(z0,z1,k);
+    if(o.punch){const q=clamp((t-s)/.45);z*=1+.14*(1-easeOut(q));}
+    img.style.transform=`scale(${z}) translate(${lerp(x0,x1,k)}%,${lerp(y0,y1,k)}%)`;
+    const f=[];if(o.dim)f.push(`brightness(${o.dim})`);if(o.sepia)f.push(`sepia(${o.sepia}) saturate(.6)`);if(o.blur)f.push(`blur(${o.blur}px)`);
+    img.style.filter=f.join(' ');
+  }});
+  return n;
+}
+// kad foto: latar kabur + gambar penuh berbingkai
+function kad(src,s,e,o={}){
+  add(el(`<div class="layer photo"><img src="assets2/${src}_bg.jpg"></div>`),s,e,{fi:o.fi??.6,fo:o.fo??.6});
+  const n=el(`<div class="layer"><img class="kadfoto" src="assets2/${src}.jpg" style="height:${o.h??900}px"></div>`);
+  const im=n.querySelector('img');const r0=o.r??-2;
+  add(n,s,e,{fi:o.fi??.6,fo:o.fo??.6,update:(t,p)=>{
+    const q=easeOut(clamp((t-s)/.7));
+    im.style.transform=`translate(-50%,-50%) translate(${o.dx??0}px,0) rotate(${lerp(r0-3,r0,q)}deg) scale(${lerp(.86,1,q)*lerp(1,1.04,p)})`;
+  }});
+}
+// montaj potongan pantas
+function montaj(list,s,e,o={}){
+  const n=list.length,d=(e-s)/n;
+  list.forEach((src,i)=>{
+    const a=s+i*d,b=a+d;
+    if(typeof src==='object'){kad(src.k,a,b+.1,{fi:.12,fo:.12,h:src.h??900,r:i%2?2:-2});return;}
+    foto(src,a,b+.12,{fi:i?.12:(o.fi??.5),fo:.12,z0:1.0,z1:o.z1??1.08,x0:i%2?-1.5:1.5,x1:0,punch:o.punch??true,dim:o.dim});
+  });
+}
+function lapis(cls,s,e,o={}){return add(el(`<div class="layer ${cls}"></div>`),s,e,o);}
+function teks(html,s,e,o={}){
+  const n=el(`<div class="layer">${html}</div>`);const dy=o.dy??30,fi=o.fi??.8;
+  add(n,s,e,{fi,fo:o.fo??.6,update:t=>{const k=easeOut(clamp((t-s)/fi));
+    n.style.transform=`translateY(${(1-k)*dy}px) scale(${o.zoom?lerp(1.12,1,k):1})`;n.style.filter=k<1?`blur(${(1-k)*8}px)`:'';}});
+  return n;
+}
+// tipografi kinetik: perkataan muncul satu demi satu
+function kata(html,s,e,o={}){
+  const n=el(`<div class="layer">${html}</div>`);const kw=n.querySelector('.kw');
+  kw.innerHTML=kw.innerHTML.split('<br>').map(b=>b.trim().split(/\s+/).map(x=>`<span>${x}</span>`).join(' ')).join('<br>');
+  const sp=[...kw.querySelectorAll('span')];const st=o.st??.16;
+  add(n,s,e,{fi:.01,fo:o.fo??.6,update:t=>sp.forEach((x,i)=>{const k=easeOut(clamp((t-s-i*st)/.45));
+    x.style.opacity=k;x.style.transform=`translateY(${(1-k)*34}px)`;x.style.filter=k<1?`blur(${(1-k)*6}px)`:'';})});
+}
+function lencana(no,lbl,s,e){return teks(`<div class="badge"><div class="no">${no}</div><div class="lbl">${lbl}</div></div>`,s,e,{dy:0,fi:.6});}
+// kaunter nombor
+function kaunter(node,dari,ke,s,dur){L.push({node:node,s:-1,e:1e9,fi:0,fo:0,skip:true,update2:t=>{
+  node.textContent=Math.round(lerp(dari,ke,easeOut(clamp((t-s)/dur))));}});}
+function navy(s,e,o={}){lapis(o.ink?'inkbg':'navybg',s,e,{fi:o.fi??.6,fo:o.fo??.6});add(el(`<div class="layer"><div class="pattern"></div></div>`),s,e,{fi:o.fi??.6,fo:o.fo??.6});}
+
+// =====================================================================
+//  BABAK — semua masa diikat pada cue suara (cue.js)
+// =====================================================================
+
+// ---- HOOK: 550 masjid ----
+const h1=S('S02')-.1;
+foto('h_masjid',0,h1+.3,{z0:1.18,z1:1.02,dim:.42,fi:2.2,fo:.3});
+lapis('sk-penuh',0,h1+.3,{fi:2,fo:.3});
+(()=>{const n=teks(`<div class="txt c" style="top:200px">
+  <div class="cin grad" style="font-size:330px;line-height:1" id="n550">0</div>
+  <div class="cin" style="font-size:76px;margin-top:6px">MASJID KARIAH</div>
+  <div class="kicker" style="margin-top:18px">DI SELURUH NEGERI PERAK</div></div>`,S('S01')-.3,h1+.2,{fi:.6,fo:.3,dy:0,zoom:true});
+  kaunter(n.querySelector('#n550'),0,550,S('S01')-.2,(T('S01')-S('S01'))*.75);})();
+teks(`<div class="txt" style="right:70px;bottom:52px"><div class="sumber">Sumber: Bahagian Pengurusan Masjid, JAIPk</div></div>`,S('S01')+.4,h1+.2,{fi:.6,fo:.3,dy:0});
+const h2=E.tajuk-.4;
+montaj(['h_kumpulan','h_z21','h_z17','h_z39','h_watikah','h_kelantan'],h1,h2,{fi:.15});
+lapis('sk-bawah',h1,h2,{fi:.15,fo:.1});
+kata(`<div class="txt c" style="bottom:120px"><div class="kw cin" style="font-size:82px;line-height:1.15">Setiap satu menanti tangan<br>yang mampu memakmurkannya</div></div>`,h1+.1,h2,{st:.17,fo:.15});
+
+// ---- TAJUK (BOOM) ----
+const v2=S('S03')-.5;
+navy(E.tajuk,v2+.8,{ink:true,fi:.05,fo:.8});
+teks(`<div class="txt c" style="top:250px"><div class="kicker">PELAN TRANSFORMASI MASJID NEGERI PERAK</div>
+  <div class="cin grad" style="font-size:150px;line-height:1.02;margin-top:34px">DARI USUL<br>KE TRANSFORMASI</div>
+  <div class="garis t"></div><div class="ket">Kisah di sebalik Skim Pengkaderan Eksekutif Masjid Negeri Perak</div></div>`,E.tajuk,v2+.8,{fi:.35,fo:.8,dy:0,zoom:true});
+
+// ---- AYAT AT-TAUBAH:18 ----
+navy(v2,T('S03')+1.0,{fi:.8,fo:.6});
+foto('h_masjid',v2,T('S03')+1.0,{z0:1.05,z1:1.12,dim:.18,fi:.8,fo:.6});
+teks(`<div class="txt c" style="top:190px"><div style="font-family:AmiriQuran;font-size:88px;line-height:2.05;color:var(--gold2);direction:rtl">إِنَّمَا يَعۡمُرُ مَسَٰجِدَ ٱللَّهِ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِ</div></div>`,v2+.2,T('S03')+1.0,{fi:1.2,fo:.6,dy:10});
+teks(`<div class="txt c" style="top:470px"><div class="garis t" style="width:560px"></div>
+  <div style="font-family:Cormorant;font-style:italic;font-weight:600;font-size:56px;line-height:1.32;padding:0 150px">"Hanyasanya yang layak memakmurkan (menghidupkan) masjid-masjid Allah itu ialah orang-orang yang beriman kepada Allah dan hari akhirat…"</div>
+  <div class="kicker" style="margin-top:40px;font-size:30px">SURAH AT-TAUBAH · AYAT 18 (PETIKAN)</div></div>`,S('S03')+.6,T('S03')+1.0,{fi:1.0,fo:.6});
+
+// ---- 01 PENCETUS: monumen sepi ----
+const v3=T('S03')+.6,v4=S('S05')-.25;
+foto('z_akhbar',v3,v4+.3,{z0:1.0,z1:1.18,sepia:.55,dim:.75,fi:.6,fo:.3});
+lapis('sk-penuh',E.petikan-.4,v4+.3,{fi:.5,fo:.3});
+lencana('01','PENCETUS IDEA',v3+.3,v4);
+teks(`<div class="txt c" style="top:300px"><div class="cin" style="font-size:112px;line-height:1.1">"JANGAN BIAR MASJID<br>JADI <span class="grad">MONUMEN SEPI</span>"</div>
+  <div class="garis t"></div><div class="ket">Laporan media yang mencetuskan idea transformasi</div></div>`,E.petikan,v4,{fi:.35,dy:0,zoom:true});
+
+// ---- 02 USUL ----
+const v5=S('S06')-.25;
+foto('u_z28',v4,(v4+v5)/2+.1,{z0:1.12,z1:1.0,x0:1.5,x1:-1});
+foto('u_z33',(v4+v5)/2,v5+.3,{z0:1.0,z1:1.1,fo:.3});
+lapis('sk-kiri',v4,v5+.3,{fi:.5,fo:.3});
+lencana('02','USUL',v4+.2,v5+.1);
+teks(`<div class="blok txt"><div class="tarikh grad">25.05.2024</div><div class="garis"></div>
+  <div class="tajuk">Usul 7</div><div class="ket" style="margin-top:12px">Persidangan Majlis Perundingan<br>Masjid Negeri Perak ke-2</div></div>`,v4+.3,v5,{fi:.6});
+
+// ---- 03 KUMPULAN KERJA + KAD LOGO ----
+const v6=S('S07')-.2;
+foto('k_jaipk',v5,E.kad+.2,{z0:1.0,z1:1.1,fo:.3});
+lapis('sk-kiri',v5,E.kad+.2,{fi:.4,fo:.3});
+lencana('03','KUMPULAN KERJA',v5+.2,E.kad);
+teks(`<div class="blok txt"><div class="tarikh grad">29.08.2024</div><div class="garis"></div>
+  <div class="tajuk">Kumpulan Kerja Strategik</div><div class="ket" style="margin-top:12px">JAIPk · MAIPk · JPMRPB @ USAS</div></div>`,v5+.3,E.kad,{fi:.6,fo:.3});
+navy(E.kad-.05,v6+.3,{fi:.25,fo:.3});
+(()=>{const n=el(`<div class="layer"><div class="cards">
+    <div class="card"><img src="assets2/logo_jaipk.png"><div class="nm">JAIPk</div></div>
+    <div class="card"><img src="assets2/logo_maipk.png"><div class="nm">MAIPk</div></div>
+    <div class="card"><div class="duo"><img src="assets2/logo_usas.png"><img src="assets2/logo_jpmrpb.png"></div><div class="nm">JPMRPB @ USAS</div></div>
+  </div></div>`);const cs=[...n.querySelectorAll('.card')];
+  add(n,E.kad,v6+.2,{fi:.01,fo:.3,update:t=>cs.forEach((c,i)=>{const k=clamp((t-E.kad-i*.22)/.6);c.style.opacity=easeOut(k);c.style.transform=`translateY(${(1-easeOut(k))*60}px) scale(${lerp(.8,1,backOut(k))})`;})});})();
+teks(`<div class="txt c" style="top:120px"><div class="cin" style="font-size:84px">TIGA INSTITUSI · <span class="grad">SATU HALA TUJU</span></div></div>`,E.kad+.2,v6+.2,{fi:.5,fo:.3});
+
+// ---- 04 KAJIAN 16 BULAN ----
+const v7=S('S08')-.3;
+montaj(['j_ciast','j_kajian','j_ilp','j_z34','j_z40','j_z22','j_jakim','j_z37'],v6,v7+.2,{z1:1.06,dim:.7});
+lapis('sk-kiri',v6,v7+.2,{fi:.3,fo:.3});
+lapis('sk-bawah',v6,v7+.2,{fi:.3,fo:.3});
+lencana('04','KAJIAN',v6+.1,v7);
+(()=>{const n=teks(`<div class="txt" style="left:110px;top:230px"><div class="cin grad" style="font-size:300px;line-height:.9" id="n16">0</div>
+  <div class="cin" style="font-size:70px;margin-top:4px">BULAN KAJIAN</div><div class="kicker" style="margin-top:16px">SEPT 2024 – DIS 2025</div></div>`,E.kajian-.1,v7,{fi:.3,dy:0,zoom:true});
+  kaunter(n.querySelector('#n16'),0,16,E.kajian,1.3);})();
+teks(`<div class="txt" style="left:110px;bottom:96px;width:1700px"><div class="ket">Bersama <b class="emas">CIAST</b> &amp; <b class="emas">Jabatan Pembangunan Kemahiran</b><br>Berpandukan Standard Kemahiran Pekerjaan Kebangsaan</div></div>`,E.kajian+1.2,v7,{fi:.6});
+
+// ---- FGD ----
+const v8=T('S08')+.4;
+foto('fgd',v7,v8+.4,{z0:1.0,z1:1.1,y0:1,y1:-1,fi:.5,fo:.4});
+lapis('sk-bawah',v7+.2,v8+.4,{fi:.6,fo:.4});
+teks(`<div class="txt c" style="bottom:70px;padding:0 80px"><div class="kicker" style="font-size:32px">BENGKEL PELAN TRANSFORMASI MASJID NEGERI PERAK</div>
+  <div class="garis t" style="margin:20px auto"></div>
+  <div class="cin" style="font-size:54px;line-height:1.2">Ahli Pasukan Kajian Penyelidikan bersama<br>Ahli <span class="grad">Focus Group Discussion (FGD)</span></div></div>`,v7+.5,v8+.3,{fi:.7});
+
+// ---- EKOSISTEM ----
+const v9=S('S10')-.25;
+navy(v8,v9+.3,{fi:.5,fo:.3});
+(()=>{
+  const cx=960,cy=700,rx=640,ry=470;
+  const nod=[['Komuniti',180],['Pendidikan Islam',140],['Dakwah',90],['Khidmat Sosial',40],['Ekonomi',0]];
+  const ik={
+    'Komuniti':'<circle cx="30" cy="34" r="9"/><circle cx="50" cy="27" r="11"/><circle cx="70" cy="34" r="9"/><path d="M14 76C14 58 44 56 44 72M86 76C86 58 56 56 56 72M30 80C30 54 70 54 70 80"/>',
+    'Pendidikan Islam':'<path d="M50 30C38 22 22 22 12 26V76C22 72 38 72 50 80C62 72 78 72 88 76V26C78 22 62 22 50 30ZM50 30V80"/>',
+    'Dakwah':'<path d="M18 42H34L70 22V78L34 58H18ZM34 58L40 80H50L46 60M80 36L90 30M82 50H94M80 64L90 70"/>',
+    'Khidmat Sosial':'<path d="M50 46C50 46 34 34 34 24C34 16 44 12 50 20C56 12 66 16 66 24C66 34 50 46 50 46ZM12 70C28 62 42 66 54 70H70C76 70 76 78 70 78H52M12 84C32 94 60 94 88 72"/>',
+    'Ekonomi':'<path d="M56 76A14 5 0 1 0 84 76A14 5 0 1 0 56 76M56 76V66A14 5 0 0 1 84 66V76M56 66V56A14 5 0 0 1 84 56V66M30 88V54M30 62C30 46 18 42 10 44C12 56 22 62 30 62M30 54C30 40 42 34 52 36C50 48 40 54 30 54"/>'};
+  const pos=nod.map(([n,a])=>[n,cx+rx*Math.cos(a*Math.PI/180),cy-ry*Math.sin(a*Math.PI/180)]);
+  const masjid=`<g transform="translate(${cx-200},${cy-190}) scale(1)" fill="none" stroke="#F2DC9C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M10 300H390"/><path pathLength="1" d="M70 300V180H330V300"/>
+    <path pathLength="1" d="M128 180C128 100 200 66 200 66C200 66 272 100 272 180"/><path pathLength="1" d="M200 66V34M190 26A12 12 0 1 0 210 26A9 9 0 1 1 190 26"/>
+    <path pathLength="1" d="M24 300V118H52V300M20 118H56M38 118V84M348 300V118H376V300M344 118H380M362 118V84"/>
+    <path pathLength="1" d="M176 300V240C176 216 224 216 224 240V300M100 262V230C100 218 122 218 122 230V262M278 262V230C278 218 300 218 300 230V262"/></g>`;
+  const garis=pos.map(([n,x,y])=>{const a=Math.atan2(y-cy,x-cx);return `<path class="gl" pathLength="1" d="M${cx+Math.cos(a)*250} ${cy+Math.sin(a)*170}L${x-Math.cos(a)*92} ${y-Math.sin(a)*92}" stroke="#D4AF5A" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="1" fill="none"/>`;}).join('');
+  const n=el(`<div class="layer" id="eko"><svg width="1920" height="1080">${garis}${masjid}</svg>
+    ${pos.map(([nm,x,y])=>`<div class="nod" style="left:${x-115}px;top:${y-78}px"><div class="b"><svg width="96" height="96" viewBox="0 0 100 100" style="position:static" fill="none" stroke="#F2DC9C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${ik[nm]}</svg></div><div class="l">${nm}</div></div>`).join('')}</div>`);
+  const mp=[...n.querySelectorAll('g path')];mp.forEach(p=>{p.setAttribute('stroke-dasharray','1');p.setAttribute('stroke-dashoffset','1');});
+  const gl=[...n.querySelectorAll('.gl')],nd=[...n.querySelectorAll('.nod')];
+  add(n,v8+.1,v9+.3,{fi:.3,fo:.3,update:t=>{
+    mp.forEach((p,i)=>p.setAttribute('stroke-dashoffset',1-ease(clamp((t-v8-.1-i*.12)/1.4))));
+    E.eko.forEach((te,i)=>{const k=clamp((t-te+.15)/.5);gl[i].setAttribute('stroke-dashoffset',1-easeOut(k));
+      const q=clamp((t-te)/.5);nd[i].style.opacity=easeOut(q);nd[i].style.transform=`scale(${lerp(.6,1,backOut(q))})`;});
+  }});
+})();
+teks(`<div class="txt c" style="top:60px"><div class="kicker" style="font-size:40px">EKOSISTEM INSTITUSI MASJID</div></div>`,v8+.3,v9+.2,{fi:.6});
+teks(`<div class="txt c" style="top:250px"><div class="cin" style="font-size:72px;line-height:1.1">BUKAN SEKADAR<br><span class="grad">TEMPAT SOLAT</span></div></div>`,S('S09')+.1,E.eko0+.2,{fi:.5,fo:.4});
+teks(`<div class="txt c" style="bottom:50px"><div class="cin" style="font-size:58px">MASJID · <span class="grad">NADI UMMAH</span></div></div>`,E.eko[4]+.3,v9+.2,{fi:.6});
+
+// ---- ABAH ----
+const v10=S('S11')-.25,ab=(v10-v9)/3;
+foto('a_tvet',v9,v9+ab+.2,{z0:1.0,z1:1.08,fi:.4});
+foto('a_race',v9+ab,v9+2*ab+.2,{z0:1.08,z1:1.0});
+kad('a_salam',v9+2*ab,v10+.3,{h:940,r:-2});
+lapis('sk-bawah',v9,v10+.3,{fi:.4,fo:.3});
+teks(`<div class="l3"><div class="n grad">ROSLAN SAAD</div><div class="j">Universiti Sultan Azlan Shah</div></div>`,v9+.5,v10,{fi:.6,dy:0});
+
+// ---- 05 KELULUSAN ----
+const v11=S('S12')-.2;
+foto('l_z03',v10,E.rintis+.2,{z0:1.0,z1:1.08,fo:.3});
+foto('l_rintis',E.rintis,v11+.3,{z0:1.08,z1:1.0,fi:.3,fo:.3});
+lapis('sk-kiri',v10,v11+.3,{fi:.4,fo:.3});
+lencana('05','KELULUSAN',v10+.2,v11);
+teks(`<div class="blok txt"><div class="tarikh grad">08.12.2025</div><div class="garis"></div>
+  <div class="tajuk">Laporan Kajian Dibentangkan</div><div class="ket" style="margin-top:12px">Bahagian Pengurusan Masjid, JAIPk</div></div>`,v10+.3,E.rintis,{fi:.5,fo:.3});
+teks(`<div class="blok txt"><div class="tarikh grad">24.02.2026</div><div class="garis"></div>
+  <div class="tajuk">Program Rintis Pemerkasaan<br>Modal Insan</div></div>`,E.rintis+.15,v11,{fi:.5});
+(()=>{const n=el(`<div class="layer"><div class="cop">DILULUSKAN</div></div>`);const c=n.querySelector('.cop');
+  add(n,E.lulus-.05,v11,{fi:.05,fo:.4,update:t=>{const k=clamp((t-E.lulus)/.28);c.style.transform=`rotate(-8deg) scale(${lerp(2.4,1,easeOut(k))})`;}});})();
+
+// ---- 2026: DARI PENTAS KE PENTAS ----
+const v12=S('S13')-.25,pd=(v12-v11)/5;
+montaj(['p_wcit',{k:'p_konv',h:960},'p_ubudiah','p_skm','p_z31'],v11,v12+.2,{z1:1.06});
+lapis('sk-atas',v11,v12+.2,{fi:.3,fo:.3});
+teks(`<div class="txt c" style="top:56px"><div class="panel" style="text-align:center"><div class="kicker" style="font-size:40px">2026 · DARI PENTAS KE PENTAS</div></div></div>`,v11+.1,v12,{fi:.4,dy:-20});
+teks(`<div class="txt" style="left:90px;bottom:70px"><div class="panel"><div class="ket2">WCIT 2026 · Universiti Sultan Azlan Shah</div></div></div>`,v11+.2,v11+pd,{fi:.25,fo:.15,dy:14});
+teks(`<div class="txt" style="left:90px;bottom:70px"><div class="panel"><div class="ket2">Konvensyen Jawatankuasa Kariah Masjid<br>Negeri Perak · 15.08.2026</div></div></div>`,v11+pd+.15,v11+2*pd,{fi:.25,fo:.15,dy:14});
+
+// ---- STATISTIK ----
+const v13=S('S14')-.1;
+navy(v12,v13+.2,{fi:.4,fo:.25});
+foto('t_z42',v12,v13+.2,{z0:1.1,z1:1.2,dim:.22,fi:.4,fo:.25});
+(()=>{const n=el(`<div class="layer"><div class="stat">
+  <div class="s"><div class="n grad" id="q1">0</div><div class="u">PESERTA</div><div class="d">Kader pertama<br>Program Rintis 2026</div></div>
+  <div class="s"><div class="n grad" id="q2">0</div><div class="u">BULAN</div><div class="d">Latihan intensif<br>berpandu modul</div></div>
+  <div class="s"><div class="n grad" id="q3">0</div><div class="u">SIJIL PROFESIONAL</div><div class="d">Sijil Kemahiran Malaysia ·<br>Sijil Eksekutif Profesional USAS</div></div>
+  </div></div>`);const ss=[...n.querySelectorAll('.s')];
+  add(n,v12+.2,v13,{fi:.01,fo:.3,update:t=>ss.forEach((s,i)=>{const k=clamp((t-E.statistik[i]+.1)/.45);s.style.opacity=easeOut(k);s.style.transform=`translateY(${(1-easeOut(k))*50}px) scale(${lerp(1.25,1,easeOut(k))})`;})});
+  kaunter(n.querySelector('#q1'),0,50,E.statistik[0],.9);kaunter(n.querySelector('#q2'),0,3,E.statistik[1],.5);kaunter(n.querySelector('#q3'),0,2,E.statistik[2],.4);})();
+teks(`<div class="txt c" style="top:90px"><div class="kicker" style="font-size:40px">SKIM PENGKADERAN · DALAM ANGKA</div></div>`,v12+.3,v13,{fi:.5});
+
+// ---- INILAH DIA → SPEM (BOOM) ----
+const v14=S('S15')-.3;
+navy(v13,E.spem+.05,{ink:true,fi:.3,fo:.05});
+teks(`<div class="txt c" style="top:470px"><div class="kicker" style="font-size:54px;letter-spacing:.5em">INILAH DIA</div></div>`,S('S14')+.05,E.spem,{fi:.5,fo:.08,dy:0,zoom:true});
+navy(E.spem,v14+.4,{fi:.02,fo:.5});
+teks(`<div class="txt c" style="top:120px"><div class="cin" style="font-size:520px;line-height:1;color:rgba(242,220,156,.08);text-shadow:none">SPEM</div></div>`,E.spem,v14+.4,{fi:.4,fo:.5,dy:0});
+teks(`<div class="txt c" style="top:200px"><div class="kicker">SKIM BAHARU · PELAN TRANSFORMASI MASJID NEGERI PERAK</div>
+  <div class="cin grad" style="font-size:128px;line-height:1.05;margin-top:36px">SKIM PENGKADERAN<br>EKSEKUTIF MASJID</div>
+  <div class="ribbon">NEGERI PERAK</div></div>`,E.spem,v14+.4,{fi:.25,fo:.5,dy:0,zoom:true});
+(()=>{const n=el(`<div class="layer"><div class="tonggak">
+    <div>Latihan Persijilan<br>Kemahiran TVET Islami</div><div>Pembangunan Personel<br>Penilaian Verifikasi</div><div>Pembelajaran<br>Sepanjang Hayat</div></div></div>`);
+  const ds=[...n.querySelectorAll('.tonggak div')];const t0=T('S14')+.2;
+  add(n,t0,v14+.4,{fi:.01,fo:.5,update:t=>ds.forEach((d,i)=>{const k=easeOut(clamp((t-t0-i*.3)/.6));d.style.opacity=k;d.style.transform=`translateY(${(1-k)*40}px)`;})});})();
+
+// ---- HARI INI ----
+const v15=S('S16')-.25;
+montaj(['t_z48','t_z42','t_z38','h_z21'],v14,v15+.3,{punch:false,z1:1.1,fi:.5});
+lapis('sk-bawah',v14,v15+.3,{fi:.5,fo:.3});
+teks(`<div class="txt c" style="bottom:110px"><div class="kicker" style="font-size:40px">HARI INI</div><div class="garis t" style="margin:20px auto"></div>
+  <div class="cin" style="font-size:86px;line-height:1.1">KADER PERTAMA <span class="grad">MELANGKAH MASUK</span></div></div>`,v14+.4,v15,{fi:.7});
+
+// ---- 2027 ----
+const v16=S('S17')-.3;
+foto('z_buku',v15,v16+.4,{z0:1.0,z1:1.1,dim:.3,blur:6,fi:.5,fo:.4});
+lapis('sk-penuh',v15,v16+.4,{fi:.5,fo:.4});
+teks(`<div class="txt c" style="top:170px"><div class="kicker" style="font-size:42px">DAN INI BARU PERMULAAN</div></div>`,v15+.2,v16,{fi:.6});
+(()=>{const n=teks(`<div class="txt c" style="top:260px"><div class="cin grad" style="font-size:330px;line-height:1" id="ty">2026</div>
+  <div class="cin" style="font-size:58px;margin-top:10px">PROGRAM TRANSFORMASI MASJID NEGERI PERAK</div></div>`,E.tahun-.3,v16,{fi:.4,dy:0,zoom:true});
+  kaunter(n.querySelector('#ty'),2026,2027,E.tahun+.3,.35);})();
+
+// ---- PENUTUP ----
+navy(v16,TOTAL,{fi:.6,fo:.01});
+teks(`<div class="txt c" style="top:56px"><div class="tmnp"><img src="assets2/logo_tmnp.png"></div></div>`,v16+.2,TOTAL,{fi:.8,fo:.01,dy:0,zoom:true});
+teks(`<div class="txt c" style="top:350px"><div style="font-family:Cormorant;font-style:italic;font-weight:600;font-size:64px;color:var(--gold2)">"Bersama Melaksana, Transformasi Ummah Terjana"</div></div>`,S('S17')+.1,TOTAL,{fi:.8,fo:.01});
+teks(`<div class="txt c" style="top:470px"><div class="garis t" style="width:600px;margin:10px auto 26px"></div>
+  <div class="cin grad" style="font-size:134px;line-height:1">SELAMAT DATANG</div>
+  <div class="ket" style="margin-top:24px;font-size:42px">Sesi Pendaftaran dan Kursus Induksi<br><b style="font-weight:600;color:var(--gold2)">Skim Pengkaderan Eksekutif Masjid Negeri Perak</b></div></div>`,E.selamat-.1,TOTAL,{fi:.6,fo:.01,zoom:true});
+teks(`<div class="logorow">
+  <div class="chip"><img src="assets2/logo_jaipk.png"></div><div class="chip"><img src="assets2/logo_maipk.png"></div>
+  <div class="chip"><img src="assets2/logo_usas.png"></div><div class="chip"><img src="assets2/logo_jpmrpb.png"></div></div>`,E.selamat+.8,TOTAL,{fi:.8,fo:.01,dy:20});
+
+// ---------- kesan global ----------
+const leak=el(`<div id="leak"></div>`);stage.appendChild(leak);
+const sweep=el('<div id="sweep"></div>');stage.appendChild(sweep);
+const fx=el('<canvas id="fx" width="1920" height="1080"></canvas>');stage.appendChild(fx);
+const vig=el('<div id="vignette"></div>');stage.appendChild(vig);
+const grain=el('<canvas id="grain" width="960" height="540" style="width:1920px;height:1080px;opacity:.06"></canvas>');stage.appendChild(grain);
+const flash=el('<div id="flash"></div>');stage.appendChild(flash);
+const fade=el('<div id="fade"></div>');stage.appendChild(fade);
+const cam=document.getElementById('cam');
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const P=[...Array(110)].map(()=>({x:rnd()*1920,y:rnd()*1080,r:.8+rnd()*2.8,v:10+rnd()*28,ph:rnd()*6.28,w:.3+rnd()*.9,vx:(rnd()-.5)*2}));
+const ctx=fx.getContext('2d'),gctx=grain.getContext('2d'),gimg=gctx.createImageData(960,540);
+const ZARAH=[[0,h1+.3],[E.tajuk,v2+.8],[v8,v9],[E.spem,v14+.4],[v16,TOTAL]];
+
+window.render=function(t){
+  for(const l of L){
+    if(l.skip){l.update2(t);continue;}
+    const o=env(t,l.s,l.e,l.fi,l.fo);
+    l.node.style.opacity=o;l.node.style.display=o>0?'block':'none';
+    if(o>0&&l.update)l.update(t,clamp((t-l.s)/(l.e-l.s)),o);
+  }
+  // goncangan kamera & kilatan pada boom/hentakan
+  let sh=0,fl=0;
+  for(const b of E.boom){const d=t-b;if(d>=0&&d<.9){sh+=16*Math.exp(-d*5.5);fl=Math.max(fl,.75*Math.exp(-d*7));}}
+  for(const b of E.hentak){const d=t-b;if(d>=0&&d<.6){sh+=7*Math.exp(-d*8);fl=Math.max(fl,.28*Math.exp(-d*10));}}
+  const sx=sh*Math.sin(t*93.1),sy=sh*Math.cos(t*71.7);
+  cam.style.transform=sh>.05?`translate(${sx}px,${sy}px) scale(${1+sh/900})`:'';
+  flash.style.opacity=fl;
+  // sapuan cahaya emas selepas boom
+  let sw=0,swx=0;for(const s of E.boom){const p=(t-s-.05)/1.4;if(p>=0&&p<=1){sw=Math.sin(p*Math.PI)*.85;swx=lerp(-60,60,p);}}
+  sweep.style.opacity=sw;sweep.style.transform=`translateX(${swx}%)`;
+  // kebocoran cahaya hangat yang bergerak perlahan
+  const lx=50+30*Math.sin(t*.13),ly=40+20*Math.cos(t*.09);
+  leak.style.background=`radial-gradient(circle at ${lx}% ${ly}%,rgba(255,196,110,.9),rgba(255,160,60,0) 38%),radial-gradient(circle at ${100-lx}% ${100-ly}%,rgba(120,170,255,.5),rgba(0,0,0,0) 35%)`;
+  // zarah emas
+  ctx.clearRect(0,0,1920,1080);
+  let za=0;for(const[a,b] of ZARAH)za=Math.max(za,env(t,a,b,1.0,.8));
+  let burst=0;for(const b of [E.tajuk,E.spem,E.akhir]){const d=t-b;if(d>=0&&d<2.5)burst=Math.max(burst,1-d/2.5);}
+  if(za>0){for(const p of P){let y=((p.y-p.v*t*(1+burst*3))%1080+1080)%1080,x=p.x+Math.sin(t*p.w+p.ph)*18+p.vx*burst*120;
+    const a=za*(.35+.45*Math.sin(t*1.3*p.w+p.ph))*(1+burst);
+    ctx.beginPath();ctx.arc(x,y,p.r*(1+burst*.6),0,6.283);ctx.fillStyle=`rgba(242,220,156,${clamp(a)})`;ctx.shadowColor='rgba(242,220,156,.9)';ctx.shadowBlur=10;ctx.fill();}}
+  // grain filem
+  let s2=Math.floor(t*30)*9301+49297;const d=gimg.data;
+  for(let i=0;i<d.length;i+=4){s2=(s2*1103515245+12345)&0x7fffffff;const v=s2&255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
+  gctx.putImageData(gimg,0,0);
+  // pudar masuk / keluar & 'blackout' sebelum tajuk
+  const bo=env(t,h2,E.tajuk,.12,.02);
+  fade.style.opacity=Math.max(1-clamp(t/1.6),clamp((t-(TOTAL-1.6))/1.6),bo);
+};
+window.TOTAL=TOTAL;
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+render(0);
+</script>
+</body>
+</html>

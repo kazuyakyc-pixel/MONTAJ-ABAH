@@ -1,0 +1,20 @@
+"""Skrip suara latar v2 (sumber tunggal). Setiap baris: (id, teks, jeda_selepas_saat, catatan visual)."""
+BARIS = [
+ ("S01", "Lima ratus lima puluh masjid kariah, di seluruh Negeri Perak.", 0.6, "HOOK: kaunter 550, sumber JAIPk"),
+ ("S02", "Setiap satu menanti tangan yang mampu memakmurkannya.", 3.0, "potongan pantas wajah & masjid -> BOOM tajuk"),
+ ("S03", "Hanyasanya yang layak memakmurkan masjid-masjid Allah itu, ialah orang-orang yang beriman kepada Allah dan hari akhirat.", 1.2, "ayat At-Taubah:18"),
+ ("S04", "Namun satu peringatan pernah menyentak hati kita… jangan biar masjid jadi monumen sepi.", 1.0, "keratan akhbar, petikan besar"),
+ ("S05", "Dari keresahan itu… lahirlah satu usul.", 0.8, "25.05.2024 Usul 7 MPM Perak ke-2"),
+ ("S06", "Usul itu disambut. Tiga institusi bersatu, dalam satu kumpulan kerja strategik.", 1.0, "29.08.2024 + kad logo JAIPk/MAIPk/USAS"),
+ ("S07", "Enam belas bulan kajian. Bersama CIAST dan Jabatan Pembangunan Kemahiran, setiap langkah disandarkan pada standard kemahiran kebangsaan.", 0.8, "16 BULAN, Sept 2024 - Dis 2025, montaj kajian"),
+ ("S08", "Melalui bengkel dan perbincangan berfokus, pandangan dari lapangan dikumpul… dan diperhalusi.", 0.8, "gambar FGD + kapsyen"),
+ ("S09", "Kerana masjid bukan sekadar tempat solat. Ia nadi komuniti, pendidikan, dakwah, khidmat sosial, dan ekonomi ummah.", 1.0, "diagram ekosistem beranimasi"),
+ ("S10", "Di sebalik setiap kajian, ada insan yang tidak jemu memberi masa, tenaga dan fikiran.", 0.8, "Roslan Saad"),
+ ("S11", "Laporan kajian dibentangkan. Dan program rintis… akhirnya diluluskan.", 0.8, "08.12.2025 / 24.02.2026"),
+ ("S12", "Sepanjang dua ribu dua puluh enam, program ini dibawa dari pentas ke pentas.", 0.6, "montaj pantas WCIT, RACE-ILB, konvensyen, taklimat"),
+ ("S13", "Lima puluh peserta. Tiga bulan latihan intensif. Dua sijil profesional.", 1.8, "kaunter 50 / 3 / 2 -> riser"),
+ ("S14", "Inilah dia… Skim Pengkaderan Eksekutif Masjid Negeri Perak.", 3.0, "BOOM pendedahan SPEM"),
+ ("S15", "Hari ini, kader-kader pertama melangkah masuk, membawa amanah agar masjid terus hidup dan dimakmurkan.", 0.8, "gambar peserta"),
+ ("S16", "Dan ini baru permulaan… menuju Program Transformasi Masjid Negeri Perak, dua ribu dua puluh tujuh.", 1.0, "TMNP 2027"),
+ ("S17", "Bersama melaksana, transformasi ummah terjana. Selamat datang.", 0.0, "logo TMNP, slogan, SELAMAT DATANG"),
+]

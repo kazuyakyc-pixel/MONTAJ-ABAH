@@ -1,10 +1,11 @@
 // Render montaj.html kepada MP4 (tanpa audio), bingkai demi bingkai.
 // Guna: node render.js <output.mp4> [fps=30] [skala=1] [mula=0] [tamat=120] [pekerja=3]
+// Pilih fail lain dengan HTML=montaj2.html (lalai: montaj.html).
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 const [out, fps = 30, skala = 1, mula = 0, tamat = 120, pekerja = 3] = process.argv.slice(2).map((v, i) => i ? Number(v) : v);
-const url = 'file://' + path.resolve(__dirname, 'montaj.html');
+const url = 'file://' + path.resolve(__dirname, process.env.HTML || 'montaj.html');
 
 async function segmen(browser, a, b, fail) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: skala });

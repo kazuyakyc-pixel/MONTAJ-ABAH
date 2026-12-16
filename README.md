@@ -46,3 +46,41 @@ ffmpeg -i video_tanpa_audio.mp4 -i audio_akhir.wav -map 0:v -map 1:a -c:v libx26
 - [x] Sorotan Abah (Roslan Saad, USAS) disahkan; ayat At-Taubah:18 disemak (Tanzil + Quran.com)
 - [x] Rakaman suara latar — dijana di AI Studio (Gemini TTS), dimuat naik 15/12/2026
 - [x] Render akhir 15/12/2026, disahkan penganjur — `montaj_spem_akhir.mp4` (1080p, 120 s, suara + muzik). Video tidak disimpan di repo (repo awam)
+
+## Versi 2 (penambahbaikan selepas maklum balas JK SPEM, 16/12/2026)
+
+Maklum balas yang ditangani: latar suara mendatar, tiada "boom"/wow factor, tiada data statistik, gambar terlalu sedikit, mesej tidak jelas, tulisan kecil & tenggelam, "2026" terpotong.
+
+| Perubahan | Cara |
+|---|---|
+| Hook 10 s pertama | Kaunter **550 masjid kariah** (sumber: JAIPk) → montaj pantas 6 gambar → *blackout* → BOOM tajuk "DARI USUL KE TRANSFORMASI" |
+| Visual ikut suara | Semua babak & impak dibaca daripada `cue.js` (masa sebenar setiap ayat); muzik guna fail masa yang sama |
+| Kurang sebutan tarikh | Tarikh dipapar besar di skrin, tidak dibaca oleh suara latar |
+| Lebih gambar & gerak | ±45 aset, potongan pantas, *punch-in*, goncangan kamera & kilatan pada boom, tipografi kinetik |
+| Data & statistik | 550 masjid · 16 bulan kajian · 50 peserta · 3 bulan · 2 sijil profesional (kaunter animasi) |
+| Gambar FGD | Kapsyen penuh "Ahli Pasukan Kajian Penyelidikan bersama Ahli Focus Group Discussion (FGD)" |
+| Infografik ekosistem | Dilukis semula sebagai rajah animasi (5 nod muncul ikut perkataan) |
+| Saiz teks | Minimum 26 px (sumber), badan 34–56 px, tajuk 84–150 px, nombor 250–330 px; panel pejal & skrim gelap |
+| Suara & muzik | Arahan gaya trailer sinematik untuk AI Studio; muzik: degupan jantung, braam, riser, whoosh, taiko, hi-hat |
+
+| Fail v2 | Keterangan |
+|---|---|
+| `produksi/skrip_v2.py` | 17 baris skrip (S01–S17) + jeda yang direka |
+| `skrip/AI-STUDIO-SALIN-TAMPAL-v2.md` | Arahan gaya + teks untuk dijana di AI Studio |
+| `produksi/sediakan_aset_v2.py` | Aset v2 (cover / kad berlatar kabur) |
+| `produksi/garis_masa_v2.py` | Garis masa → `cue.js` (anggaran atau tempoh klip sebenar) |
+| `produksi/montaj2.html` | Enjin montaj v2 |
+| `produksi/muzik_v2.py` | Muzik v2 ikut garis masa |
+| `produksi/jajar_v2.py`, `produksi/vo_v2.py` | Pecah narasi penuh → 17 klip, kemas & letak pada garis masa |
+
+```bash
+cd produksi
+python3 -I sediakan_aset_v2.py
+python3 -I jajar_v2.py ../output/suara2/penuh.wav ../output/suara2/mentah
+python3 -I vo_v2.py kemas ../output/suara2/mentah ../output/suara2/klip
+python3 -I garis_masa_v2.py klip ../output/suara2/klip ../output/garis_masa_v2.json   # tulis cue.js
+python3 -I vo_v2.py letak ../output/suara2/klip ../output/garis_masa_v2.json ../output/suara2/vo.wav
+python3 -I muzik_v2.py ../output/garis_masa_v2.json ../output/muzik_v2.wav
+HTML=montaj2.html node render.js ../output/v2_video.mp4 30 1 0 <total> 3
+# campur & mux: sama seperti v1 (sidechain), guna muzik_v2.wav + suara2/vo.wav
+```
