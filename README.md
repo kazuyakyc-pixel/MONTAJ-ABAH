@@ -87,4 +87,5 @@ ffmpeg -i muzik_v2.wav -i suara2/vo.wav -filter_complex "[1:a]aresample=44100,as
 ffmpeg -i v2_video_akhir.mp4 -i audio_v2_akhir.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 9M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t <total> montaj_spem_v2_akhir.mp4
 ```
 
+- [x] 16/12/2026: bilangan masjid dikemas kini kepada 713 (data penganjur). Rakaman semula ayat 1 tidak sepadan dengan suara asal, jadi ayat 1 dibiarkan tanpa suara (`SENYAP=S01 python3 -I vo_v2.py letak ...`); kaunter 713 dipapar di skrin. Nama Abah: Roslan Bin Mohd. Saad, Penyelaras Program SPEM-TMNP.
 - [x] Render v2 akhir 16/12/2026 — suara Charon (AI Studio), 1:59 (118.8 s), muzik di-*duck* ±14 dB di bawah suara. Video tidak disimpan di repo.

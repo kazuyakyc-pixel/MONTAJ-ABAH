@@ -64,7 +64,10 @@ elif mod == "letak":
     folder, js, out = sys.argv[2:5]
     g = json.load(open(js))
     vo = np.zeros(int(g["total"] * SR) + SR)
+    senyap = set(os.environ.get("SENYAP", "").split(","))   # cth. SENYAP=S01: biar ayat itu tanpa suara
     for sid, *_ in BARIS:
+        if sid in senyap:
+            print(sid, "dibiarkan senyap"); continue
         y = baca(os.path.join(folder, sid + ".wav"))
         i0 = int(g["cue"][sid][0] * SR)
         vo[i0:i0 + len(y)] += y[:len(vo) - i0]
