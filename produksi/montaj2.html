@@ -421,7 +421,7 @@ window.render=function(t){
   }
   // goncangan kamera & kilatan pada boom/hentakan
   let sh=0,fl=0;
-  for(const b of E.boom){const d=t-b;if(d>=0&&d<.9){sh+=16*Math.exp(-d*5.5);fl=Math.max(fl,.75*Math.exp(-d*7));}}
+  for(const b of E.boom){const d=t-b;if(d>=0&&d<.9){sh+=16*Math.exp(-d*5.5);fl=Math.max(fl,.55*Math.exp(-d*8));}}
   for(const b of E.hentak){const d=t-b;if(d>=0&&d<.6){sh+=7*Math.exp(-d*8);fl=Math.max(fl,.28*Math.exp(-d*10));}}
   const sx=sh*Math.sin(t*93.1),sy=sh*Math.cos(t*71.7);
   cam.style.transform=sh>.05?`translate(${sx}px,${sy}px) scale(${1+sh/900})`:'';
