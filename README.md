@@ -82,5 +82,9 @@ python3 -I garis_masa_v2.py klip ../output/suara2/klip ../output/garis_masa_v2.j
 python3 -I vo_v2.py letak ../output/suara2/klip ../output/garis_masa_v2.json ../output/suara2/vo.wav
 python3 -I muzik_v2.py ../output/garis_masa_v2.json ../output/muzik_v2.wav
 HTML=montaj2.html node render.js ../output/v2_video.mp4 30 1 0 <total> 3
-# campur & mux: sama seperti v1 (sidechain), guna muzik_v2.wav + suara2/vo.wav
+cd ../output
+ffmpeg -i muzik_v2.wav -i suara2/vo.wav -filter_complex "[1:a]aresample=44100,asplit=2[vo][key];[0:a]volume=0.8[m];[m][key]sidechaincompress=threshold=0.08:ratio=2.5:attack=40:release=600[md];[vo]acompressor=threshold=0.2:ratio=2.5:attack=5:release=120[v];[md][v]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]" -map "[a]" -ac 2 -t <total> audio_v2_akhir.wav
+ffmpeg -i v2_video_akhir.mp4 -i audio_v2_akhir.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 9M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t <total> montaj_spem_v2_akhir.mp4
 ```
+
+- [x] Render v2 akhir 16/12/2026 — suara Charon (AI Studio), 1:59 (118.8 s), muzik di-*duck* ±14 dB di bawah suara. Video tidak disimpan di repo.

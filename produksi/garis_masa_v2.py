@@ -55,27 +55,42 @@ TOTAL = round(cue["S17"][1] + HUJUNG, 2)
 T = {i: b for i, b, _, _ in BARIS}
 
 
-def w(i, kata):  # masa mutlak perkataan dalam ayat i
+JEDA_KLIP = {}
+if mod == "klip":   # jeda dalaman setiap klip, untuk 'snap' perkataan selepas tanda baca
+    for i, *_ in BARIS:
+        o = subprocess.run(["ffmpeg", "-i", os.path.join(sys.argv[2], i + ".wav"), "-af", "silencedetect=noise=-40dB:d=0.15",
+                            "-f", "null", "-"], capture_output=True, text=True).stderr
+        JEDA_KLIP[i] = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", o)]
+
+
+def w(i, kata, snap=False):  # masa mutlak perkataan dalam ayat i
     a, b = cue[i]
-    return round(a + (b - a) * pecahan(T[i], kata), 3)
+    t = a + (b - a) * pecahan(T[i], kata)
+    if snap and JEDA_KLIP.get(i):
+        calon = [a + x for x in JEDA_KLIP[i] if 0.2 < x < b - a - 0.2]
+        if calon:
+            c = min(calon, key=lambda x: abs(x - t))
+            if abs(c - t) < 1.2:
+                t = c - 0.03
+    return round(t, 3)
 
 
 ev = {
     "tajuk": round(cue["S02"][1] + 0.45, 3),
-    "petikan": w("S04", "jangan"),
-    "kad": w("S06", "Tiga institusi"),
+    "petikan": w("S04", "jangan", True),
+    "kad": w("S06", "Tiga institusi", True),
     "kajian": cue["S07"][0],
     "eko": [w("S09", k) for k in ("komuniti", "pendidikan", "dakwah", "khidmat", "ekonomi")],
-    "eko0": w("S09", "Ia nadi"),
+    "eko0": w("S09", "Ia nadi", True),
     "lapor": cue["S11"][0],
-    "lulus": w("S11", "diluluskan"),
-    "rintis": w("S11", "Dan program"),
-    "statistik": [w("S13", "Lima puluh"), w("S13", "Tiga bulan"), w("S13", "Dua sijil")],
+    "lulus": round(w("S11", "akhirnya", True) + 0.55, 3),
+    "rintis": w("S11", "Dan program", True),
+    "statistik": [w("S13", "Lima puluh"), w("S13", "Tiga bulan", True), w("S13", "Dua sijil", True)],
     "inilah": cue["S14"][0],
-    "spem": w("S14", "Skim"),
-    "tahun": w("S16", "menuju"),
+    "spem": w("S14", "Skim", True),
+    "tahun": w("S16", "menuju", True),
     "akhir": cue["S17"][0],
-    "selamat": w("S17", "Selamat datang"),
+    "selamat": w("S17", "Selamat datang", True),
 }
 ev["boom"] = [ev["tajuk"], ev["petikan"], ev["kad"], ev["lulus"], ev["spem"], ev["akhir"]]
 ev["hentak"] = [ev["kajian"]] + ev["statistik"] + [ev["tahun"]]

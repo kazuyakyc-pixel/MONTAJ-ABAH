@@ -23,13 +23,21 @@ def tempoh(f):
 fail, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 jumlah = tempoh(fail)
-o = subprocess.run(["ffmpeg", "-i", fail, "-af", "silencedetect=noise=-40dB:d=0.35", "-f", "null", "-"],
+o = subprocess.run(["ffmpeg", "-i", fail, "-af", "silencedetect=noise=-40dB:d=0.12", "-f", "null", "-"],
                    capture_output=True, text=True).stderr
 s = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", o)]
 e = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", o)]
 if len(e) < len(s):
     e.append(jumlah)
-jeda = [(a, b) for a, b in zip(s, e) if a > 0.3 and b < jumlah - 0.3]
+# gabung senyap bersebelahan (silencedetect kadang-kadang memecah satu jeda kepada dua)
+gab = []
+for a, b in zip(s, e):
+    if gab and a - gab[-1][1] < 0.1:
+        gab[-1] = (gab[-1][0], b)
+    else:
+        gab.append((a, b))
+s, e = [a for a, _ in gab], [b for _, b in gab]
+jeda = [(a, b) for a, b in zip(s, e) if a > 0.3 and b < jumlah - 0.3 and b - a >= 0.3]
 mula_cakap = e[0] if s and s[0] < 0.05 else 0.0
 akhir_cakap = s[-1] if s and e[-1] >= jumlah - 0.05 else jumlah
 
