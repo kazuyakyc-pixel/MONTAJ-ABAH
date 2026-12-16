@@ -21,7 +21,7 @@ Baca dalam Bahasa Melayu Malaysia standard, bukan loghat Indonesia. Suara lelaki
 ### Kotak 2 — Teks (17 perenggan)
 
 ```
-Lima ratus lima puluh masjid kariah, di seluruh Negeri Perak.
+Tujuh ratus tiga belas buah masjid, di seluruh Negeri Perak.
 
 Setiap satu menanti tangan yang mampu memakmurkannya.
 
@@ -63,5 +63,5 @@ Bersama melaksana, transformasi ummah terjana. Selamat datang.
 - Ada **17 perenggan**. Saya akan potong ikut jeda dan selaraskan visual dengan setiap ayat, jadi jeda yang pendek pun masih boleh diurus.
 - Perenggan 3 ialah terjemahan Surah At-Taubah ayat 18 (petikan) daripada Tafsir Pimpinan Ar-Rahman. Jangan ubah lafaznya.
 - "CIAST" sepatutnya disebut *Si-Ai-Ast*. Jika TTS menyebutnya pelik, jana semula.
-- Angka "550 masjid kariah" diambil daripada laman rasmi JAIPk (Bahagian Pengurusan Masjid). Tarikh angka itu tidak tertera; sila sahkan dengan Abah atau JAIPk sebelum tayangan.
+- Angka "713 buah masjid" ialah data terkini Negeri Perak yang diberikan oleh penganjur (16/12/2026). Versi awal skrip menggunakan 550 masjid kariah daripada laman JAIPk.
 - Jika boleh, rakaman suara manusia (contohnya Abah atau pembaca yang dihormati) akan lebih menyentuh berbanding TTS. Teks yang sama boleh digunakan.

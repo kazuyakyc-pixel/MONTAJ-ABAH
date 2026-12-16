@@ -200,16 +200,16 @@ function navy(s,e,o={}){lapis(o.ink?'inkbg':'navybg',s,e,{fi:o.fi??.6,fo:o.fo??.
 //  BABAK — semua masa diikat pada cue suara (cue.js)
 // =====================================================================
 
-// ---- HOOK: 550 masjid ----
+// ---- HOOK: 713 masjid ----
 const h1=S('S02')-.1;
 foto('h_masjid',0,h1+.3,{z0:1.18,z1:1.02,dim:.42,fi:2.2,fo:.3});
 lapis('sk-penuh',0,h1+.3,{fi:2,fo:.3});
 (()=>{const n=teks(`<div class="txt c" style="top:200px">
-  <div class="cin grad" style="font-size:330px;line-height:1" id="n550">0</div>
-  <div class="cin" style="font-size:76px;margin-top:6px">MASJID KARIAH</div>
+  <div class="cin grad" style="font-size:330px;line-height:1" id="nMasjid">0</div>
+  <div class="cin" style="font-size:76px;margin-top:6px">BUAH MASJID</div>
   <div class="kicker" style="margin-top:18px">DI SELURUH NEGERI PERAK</div></div>`,S('S01')-.3,h1+.2,{fi:.6,fo:.3,dy:0,zoom:true});
-  kaunter(n.querySelector('#n550'),0,550,S('S01')-.2,(T('S01')-S('S01'))*.75);})();
-teks(`<div class="txt" style="right:70px;bottom:52px"><div class="sumber">Sumber: Bahagian Pengurusan Masjid, JAIPk</div></div>`,S('S01')+.4,h1+.2,{fi:.6,fo:.3,dy:0});
+  kaunter(n.querySelector('#nMasjid'),0,713,S('S01')-.2,(T('S01')-S('S01'))*.75);})();
+teks(`<div class="txt" style="right:70px;bottom:52px"><div class="sumber">Data terkini · Negeri Perak</div></div>`,S('S01')+.4,h1+.2,{fi:.6,fo:.3,dy:0});
 const h2=E.tajuk-.4;
 montaj(['h_kumpulan','h_z21','h_z17','h_z39','h_watikah','h_kelantan'],h1,h2,{fi:.15});
 lapis('sk-bawah',h1,h2,{fi:.15,fo:.1});

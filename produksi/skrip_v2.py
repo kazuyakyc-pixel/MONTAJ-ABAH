@@ -1,6 +1,6 @@
 """Skrip suara latar v2 (sumber tunggal). Setiap baris: (id, teks, jeda_selepas_saat, catatan visual)."""
 BARIS = [
- ("S01", "Lima ratus lima puluh masjid kariah, di seluruh Negeri Perak.", 0.6, "HOOK: kaunter 550, sumber JAIPk"),
+ ("S01", "Tujuh ratus tiga belas buah masjid, di seluruh Negeri Perak.", 0.6, "HOOK: kaunter 713 (data terkini, disahkan penganjur 16/12/2026)"),
  ("S02", "Setiap satu menanti tangan yang mampu memakmurkannya.", 3.0, "potongan pantas wajah & masjid -> BOOM tajuk"),
  ("S03", "Hanyasanya yang layak memakmurkan masjid-masjid Allah itu, ialah orang-orang yang beriman kepada Allah dan hari akhirat.", 1.2, "ayat At-Taubah:18"),
  ("S04", "Namun satu peringatan pernah menyentak hati kita… jangan biar masjid jadi monumen sepi.", 1.0, "keratan akhbar, petikan besar"),

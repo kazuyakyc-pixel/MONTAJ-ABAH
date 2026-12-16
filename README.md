@@ -53,11 +53,11 @@ Maklum balas yang ditangani: latar suara mendatar, tiada "boom"/wow factor, tiad
 
 | Perubahan | Cara |
 |---|---|
-| Hook 10 s pertama | Kaunter **550 masjid kariah** (sumber: JAIPk) → montaj pantas 6 gambar → *blackout* → BOOM tajuk "DARI USUL KE TRANSFORMASI" |
+| Hook 10 s pertama | Kaunter **713 buah masjid** (data terkini penganjur) → montaj pantas 6 gambar → *blackout* → BOOM tajuk "DARI USUL KE TRANSFORMASI" |
 | Visual ikut suara | Semua babak & impak dibaca daripada `cue.js` (masa sebenar setiap ayat); muzik guna fail masa yang sama |
 | Kurang sebutan tarikh | Tarikh dipapar besar di skrin, tidak dibaca oleh suara latar |
 | Lebih gambar & gerak | ±45 aset, potongan pantas, *punch-in*, goncangan kamera & kilatan pada boom, tipografi kinetik |
-| Data & statistik | 550 masjid · 16 bulan kajian · 50 peserta · 3 bulan · 2 sijil profesional (kaunter animasi) |
+| Data & statistik | 713 masjid · 16 bulan kajian · 50 peserta · 3 bulan · 2 sijil profesional (kaunter animasi) |
 | Gambar FGD | Kapsyen penuh "Ahli Pasukan Kajian Penyelidikan bersama Ahli Focus Group Discussion (FGD)" |
 | Infografik ekosistem | Dilukis semula sebagai rajah animasi (5 nod muncul ikut perkataan) |
 | Saiz teks | Minimum 26 px (sumber), badan 34–56 px, tajuk 84–150 px, nombor 250–330 px; panel pejal & skrim gelap |
